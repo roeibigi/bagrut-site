@@ -15,8 +15,7 @@
     <a class="brand" href="index.html"><b data-teacher></b><small>שאלות בגרות פתורות</small></a>
     <nav class="nav" aria-label="ראשי">
       <a href="index.html" class="on">בית</a>
-      <a href="#subjects-sec">פיזיקה</a>
-      <a href="#subjects-sec">מתמטיקה</a>
+      <a href="#subjects-sec">נושאים</a>
       <a href="#" data-lessons>שיעורים פרטיים</a>
       <a href="#contact">צור קשר</a>
     </nav>
@@ -27,15 +26,11 @@
   <section class="hero">
     <div class="wrap">
       <div class="card">
-        <span class="eyebrow">לתלמידי תיכון לקראת בגרות</span>
-        <h1>שאלות בגרות במתמטיקה ופיזיקה, <mark>פתורות בווידאו</mark> צעד אחר צעד</h1>
-        <p class="lead">בוחרים שאלון או נושא, פותחים שאלה ומנסים לפתור לבד. כשנתקעים – הסרטון מסביר כל שלב בדרך לפתרון.</p>
+        <span class="eyebrow" id="hero-eyebrow"></span>
+        <h1><span id="hero-title"></span> <mark id="hero-mark"></mark> <span id="hero-end"></span></h1>
+        <p class="lead" id="hero-text"></p>
         <hr class="rule">
-        <ul class="ticks">
-          <li>פיזיקה 5 יח״ל</li>
-          <li>מתמטיקה 4-5 יח״ל</li>
-          <li>צפייה מהטלפון או מהמחשב</li>
-        </ul>
+        <ul class="ticks" id="hero-ticks"></ul>
       </div>
     </div>
   </section>
@@ -45,8 +40,8 @@
         <span class="eyebrow">איך זה עובד</span>
         <h2 class="big">שלושה צעדים לכל שאלה</h2>
         <div class="steps">
-          <div class="step"><b>שלב 1</b><h3>בוחרים שאלה</h3><p>לפי שאלון ומועד במתמטיקה, או לפי נושא בפיזיקה.</p></div>
-          <div class="step"><b>שלב 2</b><h3>פותרים לבד קודם</h3><p>דף השאלה מופיע ליד הסרטון – נסו לפני שצופים.</p></div>
+          <div class="step"><b>שלב 1</b><h3>בוחרים שאלה</h3><p>בוחרים נושא או שאלון, ופותחים את השאלה שרוצים לתרגל.</p></div>
+          <div class="step"><b>שלב 2</b><h3>פותרים לבד קודם</h3><p>נסו לפתור לבד לפני שצופים בפתרון.</p></div>
           <div class="step"><b>שלב 3</b><h3>צופים בפתרון</h3><p>הסבר מלא לכל שלב, עם עצירה וחזרה מתי שרוצים.</p></div>
         </div>
       </div>
@@ -74,7 +69,6 @@
       <h2>נתקעתם בשאלה? רוצים שיעור פרטי?</h2>
       <p>שיחה קצרה או הודעה בוואטסאפ, ואפשר לתאם שיעורים.</p>
       <ul class="sq-list">
-        <li>מתמטיקה ופיזיקה ברמת 4-5 יח״ל</li>
         <li>הבנה, תרגול ופתרונות צעד אחר צעד</li>
         <li>מקוון או פרונטלי, לפי הבחירה שלכם</li>
       </ul>
@@ -94,7 +88,6 @@
 
 <footer class="foot">© <span data-year></span> <span data-teacher></span></footer>
 
-<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

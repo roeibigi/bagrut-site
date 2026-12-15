@@ -1,0 +1,80 @@
+{
+  "topics": [
+    {
+      "title": "מכניקה",
+      "subject": "פיזיקה",
+      "level": "5 יח״ל",
+      "art": "motion",
+      "intro": "שאלות בגרות במכניקה: קינמטיקה, כוחות, אנרגיה ותנע.",
+      "questions": []
+    },
+    {
+      "title": "אלקטרוסטטיקה",
+      "subject": "פיזיקה",
+      "level": "5 יח״ל",
+      "art": "charges",
+      "intro": "כאן ריכזתי קישורים לשאלות בגרות באלקטרוסטטיקה: מטענים, שדה חשמלי, פוטנציאל וכוח חשמלי, כדי שתוכלו לתרגל בצורה ממוקדת לפני המבחן.",
+      "questions": [
+        {
+          "title": "בגרות 2026 שאלה 1",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vTRoqOpXMH2OsmgY4N4AAm7QpXu8bYKb9L3JSaSjR0wcPstM8EAH0nUrOVBKCUWk2HBCQEGrnEPLdpb/pub?start=false&loop=false&delayms=3000"
+        }
+      ]
+    },
+    {
+      "title": "פוטנציאל",
+      "subject": "פיזיקה",
+      "level": "5 יח״ל",
+      "art": "charges",
+      "intro": "שאלות בגרות בפוטנציאל חשמלי, אנרגיה פוטנציאלית חשמלית ועבודה בשדה חשמלי.",
+      "questions": []
+    },
+    {
+      "title": "מעגל חשמלי",
+      "subject": "פיזיקה",
+      "level": "5 יח״ל",
+      "art": "circuit",
+      "intro": "שאלות בגרות במעגלים חשמליים: זרם, מתח, התנגדות, חוק אום וחיבורי נגדים.",
+      "questions": []
+    },
+    {
+      "title": "שאלון 481",
+      "subject": "מתמטיקה",
+      "level": "4 יח״ל",
+      "art": "curve",
+      "intro": "שאלות בגרות משאלון 481, לפי מועדים.",
+      "questions": []
+    },
+    {
+      "title": "שאלון 482",
+      "subject": "מתמטיקה",
+      "level": "4 יח״ל",
+      "art": "curve",
+      "intro": "שאלות בגרות משאלון 482, לפי מועדים.",
+      "questions": []
+    },
+    {
+      "title": "שאלון 581",
+      "subject": "מתמטיקה",
+      "level": "5 יח״ל",
+      "art": "curve",
+      "intro": "שאלות בגרות משאלון 581, לפי מועדים.",
+      "questions": []
+    },
+    {
+      "title": "שאלון 582",
+      "subject": "מתמטיקה",
+      "level": "5 יח״ל",
+      "art": "curve",
+      "intro": "שאלות בגרות משאלון 582, לפי מועדים.",
+      "questions": [
+        {
+          "title": "חורף 2023 שאלה 1 – גיאומטריה אנליטית",
+          "video": "https://drive.google.com/file/d/1Gncs78aF_WyqN1ucHFq24yo91DT7eHrw/view",
+          "pdf": "https://drive.google.com/file/d/1kOCC9fwKws7QZnTSiXNTg5sUdkEoMpT2/view",
+          "tip": "זה טיפ לדוגמה. כאן כותבים איפה תלמידים נוטים לטעות בשאלה."
+        }
+      ]
+    }
+  ]
+}

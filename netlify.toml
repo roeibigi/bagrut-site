@@ -1,0 +1,6 @@
+# האתר הוא קבצים סטטיים – אין שלב בנייה.
+[build]
+  publish = "."
+  # שינויים בתוכן (content/, images/) נקראים ישירות מגיטהאב,
+  # ולכן לא צריך לבנות את האתר מחדש בשבילם. זה חוסך את מכסת ההעלאות של Netlify.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)content' ':(exclude)images'"

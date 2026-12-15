@@ -1,0 +1,111 @@
+# הגדרות מסך הניהול (Decap CMS)
+backend:
+  name: github
+  repo: roeibigi/bagrut-site
+  branch: main
+  commit_messages:
+    create: 'יצירת {{collection}} "{{slug}}"'
+    update: 'עדכון {{collection}} "{{slug}}"'
+    delete: 'מחיקת {{collection}} "{{slug}}"'
+    uploadMedia: 'העלאת קובץ "{{path}}"'
+    deleteMedia: 'מחיקת קובץ "{{path}}"'
+
+# כשעובדים מקומית עם decap-server (npx decap-server) – לא משפיע על האתר באוויר
+local_backend: true
+
+locale: he
+media_folder: images
+public_folder: /images
+
+editor:
+  preview: false
+
+collections:
+  - name: site
+    label: האתר
+    editor:
+      preview: false
+    files:
+      - name: topics
+        label: נושאים ושאלות
+        file: content/topics.json
+        fields:
+          - name: topics
+            label: נושאים
+            label_singular: נושא
+            widget: list
+            collapsed: true
+            summary: "{{fields.subject}} · {{fields.title}}"
+            add_to_top: false
+            fields:
+              - { name: title, label: שם הנושא, widget: string, hint: "למשל: אלקטרוסטטיקה, מכניקה, שאלון 582. השם הזה הוא גם הכותרת של העמוד." }
+              - name: subject
+                label: מקצוע
+                widget: relation
+                collection: site
+                file: settings
+                search_fields: ["subjects.*.name"]
+                value_field: "subjects.*.name"
+                display_fields: ["subjects.*.name"]
+                hint: "המקצועות עצמם מוגדרים ב'פרטי קשר והגדרות'."
+              - { name: level, label: רמה, widget: string, required: false, hint: "למשל: 5 יח״ל" }
+              - { name: intro, label: טקסט פתיחה, widget: text, required: false, hint: "משפט או שניים שמופיעים בראש העמוד." }
+              - { name: image, label: תמונה לראש העמוד, widget: image, required: false, hint: "לא חובה. אם אין תמונה, יופיע הציור המוכן שנבחר למטה." }
+              - name: art
+                label: ציור מוכן
+                widget: select
+                required: false
+                options:
+                  - { label: "מטענים ושדה חשמלי", value: charges }
+                  - { label: "מעגל חשמלי", value: circuit }
+                  - { label: "כוחות ותנועה", value: motion }
+                  - { label: "גרף פונקציה", value: curve }
+              - name: questions
+                label: שאלות
+                label_singular: שאלה
+                widget: list
+                collapsed: true
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: כותרת השאלה, widget: string, hint: "למשל: בגרות 2026 שאלה 1" }
+                  - { name: video, label: קישור לסרטון, widget: string, required: false, hint: "מדביקים קישור לסרטון מגוגל דרייב או מיוטיוב. בדרייב: שיתוף ← כל מי שיש לו את הקישור ← העתקת קישור." }
+                  - { name: slides, label: קישור למצגת, widget: string, required: false, hint: "קישור למצגת Google Slides. במצגת: קובץ ← שיתוף ← פרסום באינטרנט ← העתקה." }
+                  - { name: pdf, label: קישור ל-PDF בדרייב, widget: string, required: false }
+                  - name: images
+                    label: תמונות של השאלה
+                    label_singular: תמונה
+                    widget: list
+                    required: false
+                    field: { name: image, label: תמונה, widget: image }
+                  - { name: tip, label: טיפ לתלמידים, widget: text, required: false }
+
+      - name: settings
+        label: פרטי קשר והגדרות
+        file: content/settings.json
+        fields:
+          - { name: teacherName, label: שם המורה, widget: string }
+          - { name: teacherRole, label: תיאור קצר, widget: string, hint: "למשל: מורה פרטי למתמטיקה ופיזיקה" }
+          - { name: phone, label: טלפון, widget: string }
+          - { name: whatsapp, label: מספר וואטסאפ, widget: string, required: false, hint: "בדרך כלל אותו מספר כמו הטלפון." }
+          - { name: lessonsPage, label: קישור לדף השיעורים הפרטיים, widget: string, required: false }
+          - { name: heroEyebrow, label: "דף הבית: שורה קטנה מעל הכותרת", widget: string, required: false }
+          - { name: heroTitle, label: "דף הבית: תחילת הכותרת", widget: string }
+          - { name: heroHighlight, label: "דף הבית: המילים המודגשות בכחול", widget: string, required: false }
+          - { name: heroTitleEnd, label: "דף הבית: סוף הכותרת", widget: string, required: false }
+          - { name: heroText, label: "דף הבית: טקסט מתחת לכותרת", widget: text, required: false }
+          - name: subjects
+            label: מקצועות
+            label_singular: מקצוע
+            widget: list
+            summary: "{{fields.name}} · {{fields.level}}"
+            fields:
+              - { name: name, label: שם המקצוע, widget: string }
+              - { name: level, label: רמה, widget: string, required: false }
+              - name: icon
+                label: סמל
+                widget: select
+                required: false
+                options:
+                  - { label: "קופסה וחץ (פיזיקה)", value: box }
+                  - { label: "גרף (מתמטיקה)", value: curve }
