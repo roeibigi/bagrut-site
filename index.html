@@ -12,7 +12,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><b data-teacher></b><small>שאלות בגרות פתורות</small></a>
+    <a class="brand" href="index.html"><b data-teacher></b><small data-text="brandTagline">שאלות בגרות פתורות</small></a>
     <nav class="nav" aria-label="ראשי">
       <a href="index.html" class="on">בית</a>
       <a href="#subjects-sec">נושאים</a>
@@ -26,9 +26,9 @@
   <section class="hero">
     <div class="wrap">
       <div class="card">
-        <span class="eyebrow" id="hero-eyebrow"></span>
-        <h1><span id="hero-title"></span> <mark id="hero-mark"></mark> <span id="hero-end"></span></h1>
-        <p class="lead" id="hero-text"></p>
+        <span class="eyebrow" data-text="home.heroEyebrow"></span>
+        <h1><span data-text="home.heroTitle"></span> <mark data-text="home.heroHighlight"></mark> <span data-text="home.heroTitleEnd"></span></h1>
+        <p class="lead" data-text="home.heroText"></p>
         <hr class="rule">
         <ul class="ticks" id="hero-ticks"></ul>
       </div>
@@ -37,9 +37,9 @@
   <section style="padding-bottom:64px">
     <div class="wrap">
       <div class="card">
-        <span class="eyebrow">איך זה עובד</span>
-        <h2 class="big">שלושה צעדים לכל שאלה</h2>
-        <div class="steps">
+        <span class="eyebrow" data-text="home.stepsEyebrow">איך זה עובד</span>
+        <h2 class="big" data-text="home.stepsTitle">שלושה צעדים לכל שאלה</h2>
+        <div class="steps" id="steps">
           <div class="step"><b>שלב 1</b><h3>בוחרים שאלה</h3><p>בוחרים נושא או שאלון, ופותחים את השאלה שרוצים לתרגל.</p></div>
           <div class="step"><b>שלב 2</b><h3>פותרים לבד קודם</h3><p>נסו לפתור לבד לפני שצופים בפתרון.</p></div>
           <div class="step"><b>שלב 3</b><h3>צופים בפתרון</h3><p>הסבר מלא לכל שלב, עם עצירה וחזרה מתי שרוצים.</p></div>
@@ -51,14 +51,14 @@
 
 <section class="dark sec" id="subjects-sec">
   <div class="wrap">
-    <h2 class="big" style="color:#fff">מה רוצים לתרגל?</h2>
+    <h2 class="big" style="color:#fff" data-text="home.subjectsTitle">מה רוצים לתרגל?</h2>
     <div class="subjects" id="subjects"></div>
   </div>
 </section>
 
 <section class="soft sec">
   <div class="wrap"><div style="max-width:720px">
-    <h2 class="big">שאלות שכבר אפשר לתרגל</h2>
+    <h2 class="big" data-text="home.recentTitle">שאלות שכבר אפשר לתרגל</h2>
     <div class="rows" id="recent" style="margin-top:24px"></div>
   </div></div>
 </section>
@@ -66,9 +66,9 @@
 <section class="navy sec" id="contact">
   <div class="wrap contact">
     <div class="contact-text">
-      <h2>נתקעתם בשאלה? רוצים שיעור פרטי?</h2>
-      <p>שיחה קצרה או הודעה בוואטסאפ, ואפשר לתאם שיעורים.</p>
-      <ul class="sq-list">
+      <h2 data-text="home.contactTitle">נתקעתם בשאלה? רוצים שיעור פרטי?</h2>
+      <p data-text="home.contactText">שיחה קצרה או הודעה בוואטסאפ, ואפשר לתאם שיעורים.</p>
+      <ul class="sq-list" data-list="home.contactPoints">
         <li>הבנה, תרגול ופתרונות צעד אחר צעד</li>
         <li>מקוון או פרונטלי, לפי הבחירה שלכם</li>
       </ul>

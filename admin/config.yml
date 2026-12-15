@@ -47,7 +47,7 @@ collections:
                 search_fields: ["subjects.*.name"]
                 value_field: "subjects.*.name"
                 display_fields: ["subjects.*.name"]
-                hint: "המקצועות עצמם מוגדרים ב'פרטי קשר והגדרות'."
+                hint: "המקצועות עצמם מוגדרים ב'עמוד הבית, טקסטים ופרטי קשר'."
               - { name: level, label: רמה, widget: string, required: false, hint: "למשל: 5 יח״ל" }
               - { name: intro, label: טקסט פתיחה, widget: text, required: false, hint: "משפט או שניים שמופיעים בראש העמוד." }
               - { name: image, label: תמונה לראש העמוד, widget: image, required: false, hint: "לא חובה. אם אין תמונה, יופיע הציור המוכן שנבחר למטה." }
@@ -81,23 +81,20 @@ collections:
                   - { name: tip, label: טיפ לתלמידים, widget: text, required: false }
 
       - name: settings
-        label: פרטי קשר והגדרות
+        label: עמוד הבית, טקסטים ופרטי קשר
         file: content/settings.json
         fields:
           - { name: teacherName, label: שם המורה, widget: string }
           - { name: teacherRole, label: תיאור קצר, widget: string, hint: "למשל: מורה פרטי למתמטיקה ופיזיקה" }
+          - { name: brandTagline, label: שורה מתחת לשם בראש האתר, widget: string, required: false }
           - { name: phone, label: טלפון, widget: string }
           - { name: whatsapp, label: מספר וואטסאפ, widget: string, required: false, hint: "בדרך כלל אותו מספר כמו הטלפון." }
-          - { name: lessonsPage, label: קישור לדף השיעורים הפרטיים, widget: string, required: false }
-          - { name: heroEyebrow, label: "דף הבית: שורה קטנה מעל הכותרת", widget: string, required: false }
-          - { name: heroTitle, label: "דף הבית: תחילת הכותרת", widget: string }
-          - { name: heroHighlight, label: "דף הבית: המילים המודגשות בכחול", widget: string, required: false }
-          - { name: heroTitleEnd, label: "דף הבית: סוף הכותרת", widget: string, required: false }
-          - { name: heroText, label: "דף הבית: טקסט מתחת לכותרת", widget: text, required: false }
+          - { name: lessonsPage, label: קישור לדף השיעורים הפרטיים, widget: string, required: false, hint: "אם משאירים ריק, הכפתור 'שיעורים פרטיים' לא יופיע." }
           - name: subjects
             label: מקצועות
             label_singular: מקצוע
             widget: list
+            collapsed: true
             summary: "{{fields.name}} · {{fields.level}}"
             fields:
               - { name: name, label: שם המקצוע, widget: string }
@@ -109,3 +106,51 @@ collections:
                 options:
                   - { label: "קופסה וחץ (פיזיקה)", value: box }
                   - { label: "גרף (מתמטיקה)", value: curve }
+          - name: home
+            label: טקסטים בעמוד הבית
+            widget: object
+            collapsed: false
+            hint: "שדה שמשאירים ריק פשוט לא יופיע באתר."
+            fields:
+              - { name: heroEyebrow, label: "שורה קטנה מעל הכותרת", widget: string, required: false }
+              - { name: heroTitle, label: "כותרת ראשית – תחילה", widget: string }
+              - { name: heroHighlight, label: "כותרת ראשית – המילים המודגשות בכחול", widget: string, required: false }
+              - { name: heroTitleEnd, label: "כותרת ראשית – סוף", widget: string, required: false }
+              - { name: heroText, label: "טקסט מתחת לכותרת", widget: text, required: false }
+              - { name: extraTick, label: "שורה אחרונה ברשימה הקטנה מתחת לכותרת", widget: string, required: false }
+              - { name: stepsEyebrow, label: "'איך זה עובד' – שורה קטנה", widget: string, required: false }
+              - { name: stepsTitle, label: "'איך זה עובד' – כותרת", widget: string, required: false }
+              - name: steps
+                label: "'איך זה עובד' – שלבים"
+                label_singular: שלב
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: כותרת השלב, widget: string }
+                  - { name: text, label: הסבר, widget: text, required: false }
+              - { name: subjectsTitle, label: "כותרת מעל המקצועות", widget: string, required: false }
+              - { name: recentTitle, label: "כותרת מעל השאלות האחרונות", widget: string, required: false }
+              - { name: contactTitle, label: "אזור יצירת קשר – כותרת", widget: string, required: false }
+              - { name: contactText, label: "אזור יצירת קשר – טקסט", widget: text, required: false }
+              - name: contactPoints
+                label: "אזור יצירת קשר – נקודות"
+                label_singular: נקודה
+                widget: list
+                required: false
+                field: { name: text, label: נקודה, widget: string }
+          - name: pages
+            label: טקסטים בעמודי הנושאים והשאלות
+            widget: object
+            collapsed: false
+            fields:
+              - { name: topicCall, label: "עמוד נושא – משפט מתחת לטקסט הפתיחה", widget: text, required: false }
+              - { name: questionLead, label: "עמוד שאלה – משפט מתחת לכותרת", widget: text, required: false }
+              - { name: howTitle, label: "'איך לתרגל' – כותרת", widget: string, required: false }
+              - name: howSteps
+                label: "'איך לתרגל' – שלבים"
+                label_singular: שלב
+                widget: list
+                required: false
+                field: { name: text, label: שלב, widget: string }
+              - { name: talkTitle, label: "כותרת הפס הכחול 'דברו איתי'", widget: string, required: false }

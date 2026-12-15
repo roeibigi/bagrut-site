@@ -12,9 +12,25 @@
   body, button, input, textarea, select { font-family: 'Rubik', Arial, sans-serif !important; }
   input, textarea { unicode-bidi: plaintext; text-align: start; }
   label, p, h1, h2, h3, li, span { unicode-bidi: plaintext; }
+  /* כל השורה של נושא או שאלה לחיצה, לא רק החץ הקטן */
+  [class*="NestedObjectLabel"], [class*="StyledListItemTopBar"] { cursor: pointer; }
+  [class*="NestedObjectLabel"]:hover { background: #e3eef7; }
 </style>
 </head>
 <body>
 <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+<script>
+  // לחיצה על שם הנושא/השאלה פותחת וסוגרת אותו (כמו לחיצה על החץ)
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('button, [role="button"], input, textarea, select, a')) return;
+    var item = e.target.closest('[class*="SortableListItem"]');
+    if (!item) return;
+    var label = e.target.closest('[class*="NestedObjectLabel"]');
+    var bar = e.target.closest('[class*="StyledListItemTopBar"]');
+    if ((!label && !bar) || (label && label.parentElement !== item) || (bar && bar.parentElement !== item)) return;
+    var toggle = item.querySelector(':scope > [class*="StyledListItemTopBar"] > button');
+    if (toggle) toggle.click();
+  });
+</script>
 </body>
 </html>

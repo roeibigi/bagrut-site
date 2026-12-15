@@ -57,6 +57,9 @@
   }
   function $(id) { return document.getElementById(id); }
   function two(n) { return (n < 10 ? '0' : '') + n; }
+  function pick(o, path) {
+    return path.split('.').reduce(function (x, k) { return x == null ? undefined : x[k]; }, o);
+  }
   function clean(s) { return String(s || '').trim(); }
   function hasContent(q) {
     return !!(clean(q.video) || clean(q.slides) || clean(q.pdf) || (q.images && q.images.length));
@@ -149,18 +152,33 @@
       if (!S.lessonsPage) { el.hidden = true; return; }
       el.href = S.lessonsPage;
     });
+    // editable texts: data-text="home.stepsTitle" etc. An empty value hides the element.
+    document.querySelectorAll('[data-text]').forEach(function (el) {
+      var v = pick(S, el.getAttribute('data-text'));
+      if (v === undefined || v === null) return;
+      el.textContent = v;
+      el.hidden = !clean(v);
+    });
+    document.querySelectorAll('[data-list]').forEach(function (el) {
+      var v = pick(S, el.getAttribute('data-list'));
+      if (!Array.isArray(v)) return;
+      var num = el.hasAttribute('data-numbered');
+      v = v.map(function (x) { return typeof x === 'string' ? x : (x && x.text); }).filter(function (x) { return clean(x); });
+      el.innerHTML = v.map(function (x, i) { return '<li>' + (num ? '<b>' + (i + 1) + '</b>' : '') + esc(x) + '</li>'; }).join('');
+      el.hidden = !v.length;
+    });
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   }
 
   // ---------- home ----------
   function home(S, T) {
-    $('hero-eyebrow').textContent = S.heroEyebrow || '';
-    $('hero-eyebrow').hidden = !S.heroEyebrow;
-    $('hero-title').textContent = S.heroTitle || '';
-    $('hero-mark').textContent = S.heroHighlight || '';
-    $('hero-mark').hidden = !S.heroHighlight;
-    $('hero-end').textContent = S.heroTitleEnd || '';
-    $('hero-text').textContent = S.heroText || '';
+    var H = S.home || {};
+    if (Array.isArray(H.steps)) {
+      $('steps').innerHTML = H.steps.filter(function (s) { return s && clean(s.title); }).map(function (s, i) {
+        return '<div class="step"><b>שלב ' + (i + 1) + '</b><h3>' + esc(s.title) + '</h3>' +
+          (s.text ? '<p>' + esc(s.text) + '</p>' : '') + '</div>';
+      }).join('');
+    }
 
     // subjects from the settings, plus any subject a topic uses that isn't listed there
     var subjects = (S.subjects || []).slice();
@@ -169,7 +187,7 @@
     });
     $('hero-ticks').innerHTML = subjects.map(function (s) {
       return '<li>' + esc(s.name) + (s.level ? ' ' + esc(s.level) : '') + '</li>';
-    }).join('') + '<li>צפייה מהטלפון או מהמחשב</li>';
+    }).join('') + (clean(H.extraTick) ? '<li>' + esc(H.extraTick) + '</li>' : '');
 
     $('subjects').innerHTML = subjects.map(function (s) {
       var list = T.filter(function (t) { return t.subject === s.name; });
