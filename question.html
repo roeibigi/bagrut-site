@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שאלת בגרות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b data-teacher></b><small>שאלות בגרות פתורות</small></a>
+    <nav class="nav" aria-label="ראשי">
+      <a href="index.html">בית</a>
+      <a href="index.html#subjects-sec">פיזיקה</a>
+      <a href="index.html#subjects-sec">מתמטיקה</a>
+      <a href="#" data-lessons>שיעורים פרטיים</a>
+      <a href="#talk">צור קשר</a>
+    </nav>
+  </div>
+</header>
+
+<main id="question" class="paper" style="padding:48px 0 64px">
+  <div class="wrap">
+    <div class="card">
+      <div class="crumbs"><a href="index.html">בית</a><span>›</span><a id="crumb-topic" href="#"></a></div>
+      <span class="eyebrow" id="q-eyebrow"></span>
+      <h1 id="q-title" style="font-size:clamp(28px,4.5vw,42px);color:#1b3a52"></h1>
+      <p class="lead">נסו לפתור לבד קודם. נתקעתם? המשיכו בפתרון צעד אחר צעד.</p>
+      <div id="q-body"></div>
+      <div class="qnav" id="q-nav"></div>
+    </div>
+  </div>
+</main>
+
+<section class="sky how">
+  <div class="wrap">
+    <h2>איך לתרגל עם הדף</h2>
+    <ol>
+      <li><b>1</b>פותחים שאלה ומנסים לפתור בעצמכם</li>
+      <li><b>2</b>נעזרים בסרטון לקבלת הסברים והבנת החומר</li>
+      <li><b>3</b>נתקעתם? צרו איתי קשר</li>
+    </ol>
+  </div>
+</section>
+
+<section class="navy talk" id="talk">
+  <div class="wrap">
+    <h2>תקועים בשאלה? דברו איתי.</h2>
+    <p><span data-teacher></span> – <span data-role></span></p>
+    <a class="phone" href="#" data-phone></a>
+    <a class="btn btn-green" href="#" data-whatsapp>הודעה בוואטסאפ</a>
+  </div>
+</section>
+
+<footer class="foot">© <span data-year></span> <span data-teacher></span></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
