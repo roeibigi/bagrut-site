@@ -13,6 +13,13 @@
 לא דורשת בנייה מחדש בנטליפיי. `netlify.toml` מדלג על בנייה כשמשתנים רק `content/` או `images/`.
 עדכון מופיע באתר אחרי כ־5 דקות (זמן המטמון של GitHub).
 
+## כניסה עם סיסמה (בלי חשבון GitHub למורה)
+`netlify/functions/editor.mjs` היא פונקציה קטנה בנטליפיי (`/api/editor`) שבודקת את הסיסמה ושומרת בגיטהאב בשם האתר.
+היא מאפשרת לשנות רק את `content/*.json` ואת `images/`, לא את הקוד.
+משתני סביבה בנטליפיי (Project configuration → Environment variables), ואחריהם צריך לפרסם מחדש (Deploys → Trigger deploy):
+- `EDITOR_PASSWORD` – הסיסמה של המורה. החלפה שלה מנתקת את כל מי שמחובר.
+- `GITHUB_TOKEN` – Fine-grained token ב־GitHub, רק לרפו הזה, עם Contents: Read and write.
+
 ## עבודה מקומית
 - לפתוח את `index.html` עם Live Server.
 - לבדוק את ממשק הניהול בלי GitHub: `npx decap-server` בתיקייה, ואז לפתוח `/admin/index.html` דרך Live Server.
@@ -23,7 +30,7 @@
 
 ### כניסה
 1. נכנסים ל־**https://bagrut-site.netlify.app/edit** (כדאי לשמור כמועדף).
-2. לוחצים **כניסה עם GitHub** (רק בפעם הראשונה, אחר כך המחשב זוכר).
+2. מקלידים את הסיסמה ולוחצים **כניסה** (רק בפעם הראשונה, אחר כך המחשב זוכר).
 3. האתר נפתח **במצב עריכה**: למטה מופיע פס כהה, וכל טקסט שאפשר לשנות מסומן במסגרת מקווקוות.
 
 ### עריכה

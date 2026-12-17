@@ -26,15 +26,23 @@
   var page = document.getElementById('subjects') ? 'home' : document.getElementById('topic') ? 'topic' : document.getElementById('question') ? 'question' : '';
 
   // ---------- GitHub ----------
+  // two ways in: the teacher's password (through the site's small server function, /api/editor),
+  // or a GitHub login (the site owner). Both end up with the same GitHub requests.
   function gh(path, opts) {
     opts = opts || {};
-    var headers = { Authorization: 'token ' + auth.token, Accept: opts.accept || 'application/vnd.github+json' };
-    if (opts.body) headers['Content-Type'] = 'application/json';
-    return fetch(API + path, { method: opts.method || 'GET', headers: headers, cache: 'no-store',
-      body: opts.body ? JSON.stringify(opts.body) : undefined }).then(function (r) {
+    var raw = opts.accept === 'raw';
+    var req = auth.session
+      ? fetch('/api/editor', { method: 'POST', cache: 'no-store',
+          headers: { Authorization: 'Bearer ' + auth.session, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ method: opts.method || 'GET', path: path, data: opts.body, raw: raw }) })
+      : fetch(API + path, { method: opts.method || 'GET', cache: 'no-store',
+          headers: Object.assign({ Authorization: 'token ' + auth.token, Accept: raw ? 'application/vnd.github.raw' : 'application/vnd.github+json' },
+            opts.body ? { 'Content-Type': 'application/json' } : {}),
+          body: opts.body ? JSON.stringify(opts.body) : undefined });
+    return req.then(function (r) {
       if (r.status === 401) { loggedOut(); throw new Error('401'); }
       if (!r.ok) return r.text().then(function (t) { var e = new Error(r.status + ' ' + t); e.status = r.status; throw e; });
-      return opts.accept === 'raw' ? r.text() : r.json();
+      return raw ? r.text() : r.json();
     });
   }
   function listShas(ref) {
@@ -46,8 +54,8 @@
     return listShas(h.BRANCH).then(function (shas) {
       base = shas;
       return Promise.all([
-        fetch(API + '/contents/' + FILES.settings + '?ref=' + h.BRANCH, { headers: { Authorization: 'token ' + auth.token, Accept: 'application/vnd.github.raw' }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }),
-        fetch(API + '/contents/' + FILES.topics + '?ref=' + h.BRANCH, { headers: { Authorization: 'token ' + auth.token, Accept: 'application/vnd.github.raw' }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        gh('/contents/' + FILES.settings + '?ref=' + h.BRANCH, { accept: 'raw' }),
+        gh('/contents/' + FILES.topics + '?ref=' + h.BRANCH, { accept: 'raw' })
       ]);
     }).then(function (txt) {
       orig.settings = txt[0]; orig.topics = txt[1];
@@ -67,7 +75,7 @@
 
   // ---------- start ----------
   B.setEditing(true);
-  if (!auth || !auth.token) { B.setEditing(false); B.boot(B.defaultLoad); return; }
+  if (!auth || !(auth.token || auth.session)) { B.setEditing(false); B.boot(B.defaultLoad); return; }
   addCss();
   toolbar();
   var draft = null;
@@ -139,7 +147,7 @@
   }
   function loggedOut() {
     localStorage.removeItem(h.EDITOR_KEY);
-    toast('ההתחברות פגה. נכנסים שוב דרך דף הכניסה (השינויים שלכם שמורים).', true);
+    toast('צריך להיכנס שוב (השינויים שלכם שמורים).', true);
     setTimeout(function () { location.href = 'edit/'; }, 2500);
   }
 
@@ -180,6 +188,7 @@
       if (e.message === 'cancel' || e.message === '401') return;
       if (e.status === 422) { toast('מישהו שמר בדיוק באותו רגע. נסו ללחוץ שוב על "שמירה ופרסום".', true); return; }
       if (e.status === 403 || e.status === 404) { toast('לחשבון הזה אין הרשאה לשמור באתר. צריך לבקש מבעל האתר להוסיף אתכם.', true); return; }
+      if (e.status === 502 || e.status === 500) { toast('יש בעיה בהגדרות השרת של האתר. צריך לפנות לבעל האתר.', true); return; }
       toast('השמירה לא הצליחה (' + (e.status || 'אין חיבור') + '). השינויים שלכם שמורים, נסו שוב.', true);
     });
   }
