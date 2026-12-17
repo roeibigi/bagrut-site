@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>כניסה לעריכת האתר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .login .card { max-width: 520px; width: 100%; text-align: center; }
+  .login h1 { font-size: 32px; color: #1b3a52; margin: 0 0 10px; }
+  .login p { font-size: 17px; }
+  .login .btn { font-size: 19px; padding: 14px 28px; cursor: pointer; font-family: inherit; }
+  .gh { display: inline-flex; gap: 10px; align-items: center; }
+  .msg { margin-top: 18px; font-weight: 700; min-height: 1.5em; }
+  .msg.bad { color: #c0392b; }
+  .msg.ok { color: #1f9d55; }
+  .small { font-size: 14px; color: #66737f; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main class="paper login">
+  <div class="card">
+    <span class="eyebrow">ניהול האתר</span>
+    <h1>כניסה לעריכת האתר</h1>
+    <p id="intro">נכנסים עם חשבון GitHub, ואז האתר נפתח במצב עריכה: לוחצים על כל טקסט כדי לשנות אותו, ומוסיפים נושאים, שאלות, סרטונים ותמונות ישירות על הדפים.</p>
+    <div class="btns" style="justify-content:center">
+      <button type="button" class="btn btn-blue" id="login">
+        <span class="gh"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>כניסה עם GitHub</span>
+      </button>
+      <a class="btn btn-green" id="go" href="../index.html" hidden>לאתר במצב עריכה ←</a>
+    </div>
+    <div class="msg" id="msg"></div>
+    <p class="small">אחרי הכניסה, המחשב הזה זוכר אתכם. כדי לצאת לוחצים "יציאה" בפס התחתון שבאתר.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var REPO = 'roeibigi/bagrut-site';
+  var KEY = 'bagrut-editor';
+  var NETLIFY = 'https://api.netlify.com';
+  var msg = document.getElementById('msg');
+  function say(t, cls) { msg.textContent = t; msg.className = 'msg ' + (cls || ''); }
+
+  function check(token) {
+    say('בודק הרשאות…');
+    return fetch('https://api.github.com/repos/' + REPO, { headers: { Authorization: 'token ' + token }, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (repo) {
+        if (!repo.permissions || !repo.permissions.push) {
+          say('נכנסתם, אבל לחשבון הזה עוד אין הרשאה לערוך את האתר. צריך לבקש מבעל האתר להוסיף אתכם, ולאשר את ההזמנה שתגיע במייל.', 'bad');
+          return false;
+        }
+        localStorage.setItem(KEY, JSON.stringify({ token: token }));
+        say('✓ נכנסתם! פותח את האתר במצב עריכה…', 'ok');
+        document.getElementById('login').hidden = true;
+        document.getElementById('go').hidden = false;
+        setTimeout(function () { location.href = '../index.html'; }, 900);
+        return true;
+      })
+      .catch(function () { localStorage.removeItem(KEY); say('הכניסה לא הצליחה. נסו שוב.', 'bad'); return false; });
+  }
+
+  // already logged in here (or in the older admin screen)? use that
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null') || JSON.parse(localStorage.getItem('decap-cms-user') || 'null'); } catch (e) {}
+  if (saved && saved.token) check(saved.token);
+
+  // GitHub login through Netlify (the same login the admin screen uses)
+  document.getElementById('login').onclick = function () {
+    var site = location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'bagrut-site.netlify.app' : location.hostname;
+    var url = NETLIFY + '/auth?provider=github&site_id=' + encodeURIComponent(site) + '&scope=repo';
+    var w = 960, hgt = 640;
+    var win = window.open(url, 'Netlify Authorization', 'width=' + w + ',height=' + hgt + ',top=' + (screen.height / 2 - hgt / 2) + ',left=' + (screen.width / 2 - w / 2));
+    if (!win) { say('הדפדפן חסם את חלון הכניסה. צריך לאשר חלונות קופצים לאתר הזה ולנסות שוב.', 'bad'); return; }
+    say('ממשיכים בחלון שנפתח…');
+    function handshake(e) {
+      if (e.origin !== NETLIFY || e.data !== 'authorizing:github') return;
+      window.removeEventListener('message', handshake);
+      window.addEventListener('message', done);
+      win.postMessage(e.data, e.origin);
+    }
+    function done(e) {
+      if (e.origin !== NETLIFY || typeof e.data !== 'string') return;
+      var ok = e.data.match(/^authorization:github:success:(.+)$/);
+      var bad = e.data.match(/^authorization:github:error:(.+)$/);
+      if (!ok && !bad) return;
+      window.removeEventListener('message', done);
+      try { win.close(); } catch (x) {}
+      if (bad) { say('הכניסה בוטלה או נכשלה. נסו שוב.', 'bad'); return; }
+      check(JSON.parse(ok[1]).token);
+    }
+    window.addEventListener('message', handshake);
+  };
+})();
+</script>
+</body>
+</html>

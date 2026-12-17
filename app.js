@@ -7,6 +7,9 @@
   var REPO = 'roeibigi/bagrut-site';
   var BRANCH = 'main';
   var RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/';
+  var EDITOR_KEY = 'bagrut-editor';      // set by /edit/ after the teacher logs in
+  var LOCAL_MEDIA = {};                  // images uploaded in this session (shown before GitHub serves them)
+  var editing = false;
 
   var ICONS = {
     curve: '<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 6v36h36" stroke="#666" stroke-width="2"/><path d="M8 38c6 0 8-10 14-20s10-10 18-10" stroke="#57a2d5" stroke-width="3.5" stroke-linecap="round"/></svg>',
@@ -71,6 +74,7 @@
   function media(path) {
     path = clean(path);
     if (!path) return '';
+    if (LOCAL_MEDIA[path]) return LOCAL_MEDIA[path];
     if (/^https?:\/\//.test(path)) return path;
     return RAW + path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
   }
@@ -122,22 +126,49 @@
   }
 
   // ---------- start ----------
-  Promise.all([load('content/settings.json'), load('content/topics.json')]).then(function (res) {
-    var S = res[0] || {};
-    var T = (res[1] && res[1].topics) || [];
+  function defaultLoad() {
+    return Promise.all([load('content/settings.json'), load('content/topics.json')]).then(function (res) {
+      return { S: res[0] || {}, T: (res[1] && res[1].topics) || [] };
+    });
+  }
+  function render(S, T) {
     T.forEach(function (t) { t.questions = t.questions || []; });
     fillShared(S);
     if ($('subjects')) home(S, T);
     if ($('topic')) topicPage(S, T);
     if ($('question')) questionPage(S, T);
-  }).catch(function () {
-    var main = document.querySelector('main') || document.body;
-    main.insertAdjacentHTML('afterbegin', '<div class="loading">לא הצלחנו לטעון את התוכן. נסו לרענן את הדף.</div>');
-  });
+  }
+  function boot(loader) {
+    return loader().then(function (d) { render(d.S, d.T); return d; }).catch(function (e) {
+      var main = document.querySelector('main') || document.body;
+      main.insertAdjacentHTML('afterbegin', '<div class="loading">לא הצלחנו לטעון את התוכן. נסו לרענן את הדף.</div>');
+      throw e;
+    });
+  }
+
+  // what the editor (edit.js) uses
+  window.Bagrut = {
+    boot: boot, render: render, defaultLoad: defaultLoad,
+    setEditing: function (v) { editing = !!v; },
+    localMedia: LOCAL_MEDIA,
+    h: { esc: esc, clean: clean, pick: pick, two: two, hasContent: hasContent, topicLink: topicLink, qLink: qLink,
+         media: media, img: img, videoEmbed: videoEmbed, slidesEmbed: slidesEmbed, pdfEmbed: pdfEmbed, findTopic: findTopic,
+         ART: ART, ICONS: ICONS, REPO: REPO, BRANCH: BRANCH, EDITOR_KEY: EDITOR_KEY }
+  };
+
+  // only the teacher (after logging in at /edit/) loads the editor; students never do
+  var hasEditor = false;
+  try { hasEditor = !!localStorage.getItem(EDITOR_KEY); } catch (e) {}
+  if (hasEditor) {
+    var s = document.createElement('script');
+    s.src = 'edit.js?v=1';
+    s.onerror = function () { boot(defaultLoad); };
+    document.head.appendChild(s);
+  } else {
+    boot(defaultLoad);
+  }
 
   function fillShared(S) {
-    document.querySelectorAll('[data-teacher]').forEach(function (el) { el.textContent = S.teacherName || ''; });
-    document.querySelectorAll('[data-role]').forEach(function (el) { el.textContent = S.teacherRole || ''; });
     document.querySelectorAll('[data-phone]').forEach(function (el) {
       el.textContent = S.phone || '';
       el.href = 'tel:' + String(S.phone || '').replace(/[^0-9+]/g, '');
@@ -145,55 +176,62 @@
     var wa = String(S.whatsapp || S.phone || '').replace(/[^0-9]/g, '');
     if (wa.charAt(0) === '0') wa = '972' + wa.slice(1);
     document.querySelectorAll('[data-whatsapp]').forEach(function (el) {
-      if (!wa) { el.hidden = true; return; }
-      el.href = 'https://wa.me/' + wa; el.target = '_blank'; el.rel = 'noopener';
+      el.hidden = !wa;
+      if (wa) { el.href = 'https://wa.me/' + wa; el.target = '_blank'; el.rel = 'noopener'; }
     });
     document.querySelectorAll('[data-lessons]').forEach(function (el) {
-      if (!S.lessonsPage) { el.hidden = true; return; }
-      el.href = S.lessonsPage;
+      el.hidden = !S.lessonsPage;
+      if (S.lessonsPage) el.href = S.lessonsPage;
     });
-    // editable texts: data-text="home.stepsTitle" etc. An empty value hides the element.
+    document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    // lists: data-list="home.contactPoints" – every item is itself an editable text
+    document.querySelectorAll('[data-list]').forEach(function (el) {
+      var key = el.getAttribute('data-list');
+      var v = pick(S, key);
+      if (!Array.isArray(v)) return;
+      var num = el.hasAttribute('data-numbered');
+      el.innerHTML = v.map(function (x, i) {
+        return '<li>' + (num ? '<b>' + (i + 1) + '</b>' : '') + '<span data-text="' + key + '.' + i + '"></span></li>';
+      }).join('');
+      el.hidden = !v.length;
+    });
+    // texts: data-text="home.stepsTitle" etc. An empty value hides the element.
     document.querySelectorAll('[data-text]').forEach(function (el) {
       var v = pick(S, el.getAttribute('data-text'));
       if (v === undefined || v === null) return;
+      if (typeof v === 'object') v = v.text || '';
       el.textContent = v;
       el.hidden = !clean(v);
     });
-    document.querySelectorAll('[data-list]').forEach(function (el) {
-      var v = pick(S, el.getAttribute('data-list'));
-      if (!Array.isArray(v)) return;
-      var num = el.hasAttribute('data-numbered');
-      v = v.map(function (x) { return typeof x === 'string' ? x : (x && x.text); }).filter(function (x) { return clean(x); });
-      el.innerHTML = v.map(function (x, i) { return '<li>' + (num ? '<b>' + (i + 1) + '</b>' : '') + esc(x) + '</li>'; }).join('');
-      el.hidden = !v.length;
-    });
-    document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   }
 
   // ---------- home ----------
   function home(S, T) {
     var H = S.home || {};
     if (Array.isArray(H.steps)) {
-      $('steps').innerHTML = H.steps.filter(function (s) { return s && clean(s.title); }).map(function (s, i) {
-        return '<div class="step"><b>שלב ' + (i + 1) + '</b><h3>' + esc(s.title) + '</h3>' +
-          (s.text ? '<p>' + esc(s.text) + '</p>' : '') + '</div>';
+      $('steps').innerHTML = H.steps.map(function (s, i) {
+        if (!s || (!editing && !clean(s.title))) return '';
+        return '<div class="step"><b>שלב ' + (i + 1) + '</b><h3 data-text="home.steps.' + i + '.title">' + esc(s.title) + '</h3>' +
+          '<p data-text="home.steps.' + i + '.text"' + (clean(s.text) ? '' : ' hidden') + '>' + esc(s.text) + '</p></div>';
       }).join('');
     }
 
     // subjects from the settings, plus any subject a topic uses that isn't listed there
-    var subjects = (S.subjects || []).slice();
+    var subjects = (S.subjects || []).map(function (s, i) { return { s: s, i: i }; });
     T.forEach(function (t) {
-      if (t.subject && !subjects.some(function (s) { return s.name === t.subject; })) subjects.push({ name: t.subject });
+      if (t.subject && !subjects.some(function (x) { return x.s.name === t.subject; })) subjects.push({ s: { name: t.subject }, i: -1 });
     });
-    $('hero-ticks').innerHTML = subjects.map(function (s) {
-      return '<li>' + esc(s.name) + (s.level ? ' ' + esc(s.level) : '') + '</li>';
-    }).join('') + (clean(H.extraTick) ? '<li>' + esc(H.extraTick) + '</li>' : '');
+    $('hero-ticks').innerHTML = subjects.map(function (x) {
+      return '<li>' + esc(x.s.name) + (x.s.level ? ' ' + esc(x.s.level) : '') + '</li>';
+    }).join('') + (clean(H.extraTick) || editing ? '<li><span data-text="home.extraTick">' + esc(H.extraTick || '') + '</span></li>' : '');
 
-    $('subjects').innerHTML = subjects.map(function (s) {
+    $('subjects').innerHTML = subjects.map(function (x) {
+      var s = x.s, i = x.i;
       var list = T.filter(function (t) { return t.subject === s.name; });
-      if (!list.length) return '';
-      return '<div class="subj"><div class="subj-head"><div><h3>' + esc(s.name) + '</h3>' +
-        (s.level ? '<span class="chip">' + esc(s.level) + '</span>' : '') + '</div>' +
+      if (!list.length && !editing) return '';
+      return '<div class="subj" data-subject="' + esc(s.name) + '" data-index="' + i + '"><div class="subj-head"><div>' +
+        '<h3' + (i > -1 ? ' data-text="subjects.' + i + '.name"' : '') + '>' + esc(s.name) + '</h3>' +
+        (s.level || (editing && i > -1) ? '<span class="chip"' + (i > -1 ? ' data-text="subjects.' + i + '.level"' : '') + '>' + esc(s.level || '') + '</span>' : '') + '</div>' +
         (ICONS[s.icon] ? '<div class="icon-tile">' + ICONS[s.icon] + '</div>' : '') + '</div>' +
         '<div class="rows">' + list.map(function (t) {
           var n = t.questions.filter(hasContent).length;
@@ -220,33 +258,38 @@
   // ---------- topic page ----------
   function topicPage(S, T) {
     var t = findTopic(T);
+    var art = $('t-art'), nums = $('nums'), empty = $('nums-empty');
+    if (!empty) {
+      nums.insertAdjacentHTML('afterend', '<div class="empty-list" id="nums-empty" hidden>השאלות בנושא הזה יעלו בקרוב.</div>');
+      empty = $('nums-empty');
+    }
     if (!t) {
       $('t-title').textContent = 'העמוד לא נמצא';
       $('t-intro').innerHTML = '<a href="index.html">חזרה לדף הבית</a>';
-      $('t-art').hidden = true;
+      art.hidden = true;
       $('list-title').hidden = true;
-      $('nums').hidden = true;
+      nums.hidden = true;
       return;
     }
     document.title = t.title + ': שאלות בגרות ב' + (t.subject || '') + ' ' + (t.level || '') + ' | ' + (S.teacherName || '');
     $('crumb').textContent = [t.subject, t.title].filter(Boolean).join(' · ');
     $('t-title').textContent = t.title;
     $('t-intro').textContent = t.intro || '';
-    var art = $('t-art');
+    $('t-intro').hidden = !clean(t.intro) && !editing;
+    art.classList.remove('photo');
+    art.hidden = false;
     if (clean(t.image)) {
       art.classList.add('photo');
       art.innerHTML = img(t.image, '');
     } else if (ART[t.art]) {
       art.innerHTML = ART[t.art];
     } else {
-      art.hidden = true;
+      art.innerHTML = '';
+      art.hidden = !editing;
     }
     $('list-title').textContent = 'שאלות בגרות ב' + t.title;
-    var nums = $('nums');
-    if (!t.questions.length) {
-      nums.outerHTML = '<div class="empty-list">השאלות בנושא הזה יעלו בקרוב.</div>';
-      return;
-    }
+    nums.hidden = !t.questions.length;
+    empty.hidden = !!t.questions.length;
     nums.innerHTML = t.questions.map(function (q, i) {
       var ok = hasContent(q);
       var inner = '<span class="n">' + two(i + 1) + '</span><span class="t">' + esc(q.title) + '</span>' +
