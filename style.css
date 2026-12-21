@@ -163,7 +163,7 @@ a.num-row:hover { background: var(--ground); }
 .contact-card .eyebrow { color: var(--blue); }
 .phone { display: block; color: var(--blue); font-weight: 800; font-size: 36px; letter-spacing: 1px; text-decoration: none; margin: 18px 0 20px; direction: ltr; }
 
-footer.foot { padding: 28px 0; text-align: center; color: #666; font-size: 14px; border-top: 1px solid var(--line); }
+footer.foot { padding: 28px 0 84px; text-align: center; color: #666; font-size: 14px; border-top: 1px solid var(--line); }   /* room for Netlify's corner label */
 
 @media (max-width: 760px) {
   .nums { grid-template-columns: 1fr; }

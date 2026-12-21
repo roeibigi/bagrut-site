@@ -17,6 +17,8 @@ body:not(.ed-on) .ed-only { display: none !important; }
 
 /* bottom bar */
 .ed-bar { position: fixed; inset: auto 0 0 0; z-index: 1000; background: #1d2730; color: #fff; border-top: 4px solid #f0b400; box-shadow: 0 -4px 18px rgba(0,0,0,.2); }
+/* Netlify's free plan shows a small "Powered by Netlify" label in the bottom-right corner (about 190×50px) – keep the bar's text clear of it */
+.ed-bar { padding-right: max(0px, 225px - (100vw - 1200px) / 2); }
 .ed-bar-in { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
 .ed-bar-txt { display: flex; flex-direction: column; line-height: 1.35; }
 .ed-bar-txt b { font-size: 17px; }
@@ -97,7 +99,8 @@ body:not(.ed-on) .ed-only { display: none !important; }
 @media (max-width: 720px) {
   .ed-row { grid-template-columns: 1fr; }
   .ed-row label { padding-top: 0; }
-  .ed-has-bar { padding-bottom: 120px; }
+  .ed-has-bar { padding-bottom: 176px; }
+  .ed-bar { padding-right: 0; padding-bottom: 54px; }   /* the buttons sit above the Netlify label */
   .ed-bar-in { padding: 8px 10px; gap: 6px; }
   .ed-bar-txt b { display: none; }
   .ed-bar-txt span { font-size: 13px; }
