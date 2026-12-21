@@ -19,6 +19,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; font-family: 'Rubik', Arial, sans-serif; color: var(--text); background: #fff; line-height: 1.7; }
 h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.2; font-weight: 800; }
 a { color: var(--blue); }
+[hidden] { display: none !important; }
 .wrap { max-width: 1156px; margin: 0 auto; padding: 0 24px; }
 
 /* backgrounds */
@@ -178,3 +179,19 @@ footer.foot { padding: 28px 0; text-align: center; color: #666; font-size: 14px;
   .phone { font-size: 30px; }
   .frame.p { max-height: 480px; }
 }
+
+/* ---------- private lessons page ---------- */
+.learn-card { background: #fff; color: var(--text); border-radius: 8px; padding: 28px; margin-top: 32px; max-width: 560px; }
+.learn-subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.learn-subj { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.learn-subj h3 { font-size: 22px; }
+.learn-subj .icon-tile { width: 60px; height: 60px; }
+.dash-list { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; color: var(--ink); font-weight: 500; }
+.dash-list li { display: flex; gap: 12px; align-items: center; }
+.dash-list li::before { content: ""; width: 12px; height: 2px; background: var(--sky); flex-shrink: 0; }
+.formats-sec { padding: 28px 0; }
+.formats { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: center; }
+.formats-title { flex: 1 1 260px; margin: 0; color: var(--ink); font-weight: 700; font-size: 19px; }
+.format { flex: 0 1 300px; display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-right: 3px solid var(--sky); border-radius: 4px; padding: 14px 20px; color: var(--ink); font-weight: 500; }
+.practice { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+@media (max-width: 560px) { .learn-subjects { grid-template-columns: 1fr; } }

@@ -44,7 +44,7 @@ body:not(.ed-on) .ed-only { display: none !important; }
 .ed-add { display: block; margin: 14px 0 0; margin-inline-start: 0; padding: 10px 16px; font-size: 15px; border: 2px dashed #57a2d5; color: #1d5b86; background: #f3f9fd; width: 100%; max-width: 360px; }
 .ed-add:hover { background: #e3f0fa; border-color: #1d5b86; color: #1d5b86 !important; }
 .dark .ed-add, .navy .ed-add { background: rgba(255,255,255,.08); color: #fff; border-color: #57a2d5; }
-.dark .subj .ed-add, .subj .ed-add { max-width: none; background: #f3f9fd; color: #1d5b86; border-color: #57a2d5; }
+.dark .subj .ed-add, .subj .ed-add, .dark .learn-card .ed-add, .learn-card .ed-add { max-width: none; background: #f3f9fd; color: #1d5b86; border-color: #57a2d5; }
 .ed-corner { margin: 12px 0 0; font-size: 12px; color: #c0392b; border-color: #e8b4ae; }
 .step { position: relative; }
 .subj-head { flex-wrap: wrap; }

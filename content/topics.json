@@ -19,9 +19,6 @@
         {
           "title": "בגרות 2026 שאלה 1",
           "slides": "https://docs.google.com/presentation/d/e/2PACX-1vTRoqOpXMH2OsmgY4N4AAm7QpXu8bYKb9L3JSaSjR0wcPstM8EAH0nUrOVBKCUWk2HBCQEGrnEPLdpb/pub?start=false&loop=false&delayms=3000"
-        },
-        {
-          "title": "בדיקה"
         }
       ]
     },
@@ -73,14 +70,7 @@
       "level": "5 יח״ל",
       "art": "curve",
       "intro": "שאלות בגרות משאלון 582, לפי מועדים.",
-      "questions": [
-        {
-          "title": "חורף 2023 שאלה 1 – גיאומטריה אנליטית",
-          "video": "https://drive.google.com/file/d/1Gncs78aF_WyqN1ucHFq24yo91DT7eHrw/view",
-          "pdf": "https://drive.google.com/file/d/1kOCC9fwKws7QZnTSiXNTg5sUdkEoMpT2/view",
-          "tip": "זה טיפ לדוגמה. כאן כותבים איפה תלמידים נוטים לטעות בשאלה."
-        }
-      ]
+      "questions": []
     }
   ]
 }

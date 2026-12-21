@@ -90,7 +90,7 @@ collections:
           - { name: brandTagline, label: שורה מתחת לשם בראש האתר, widget: string, required: false }
           - { name: phone, label: טלפון, widget: string }
           - { name: whatsapp, label: מספר וואטסאפ, widget: string, required: false, hint: "בדרך כלל אותו מספר כמו הטלפון." }
-          - { name: lessonsPage, label: קישור לדף השיעורים הפרטיים, widget: string, required: false, hint: "אם משאירים ריק, הכפתור 'שיעורים פרטיים' לא יופיע." }
+          - { name: lessonsPage, label: קישור לדף השיעורים הפרטיים, widget: string, required: false, hint: "lessons.html הוא דף השיעורים שבתוך האתר. אם משאירים ריק, הכפתור 'שיעורים פרטיים' לא יופיע." }
           - name: subjects
             label: מקצועות
             label_singular: מקצוע
@@ -155,3 +155,27 @@ collections:
                 required: false
                 field: { name: text, label: שלב, widget: string }
               - { name: talkTitle, label: "כותרת הפס הכחול 'דברו איתי'", widget: string, required: false }
+          - name: lessons
+            label: טקסטים בדף השיעורים הפרטיים
+            widget: object
+            collapsed: false
+            fields:
+              - { name: eyebrow, label: "שורה קטנה מעל הכותרת", widget: string, required: false }
+              - { name: title, label: "כותרת – תחילה", widget: string, required: false }
+              - { name: highlight, label: "כותרת – המילים המודגשות", widget: string, required: false }
+              - { name: titleEnd, label: "כותרת – סוף", widget: string, required: false }
+              - { name: lead, label: "טקסט מתחת לכותרת", widget: text, required: false }
+              - { name: facts, label: "נקודות מתחת לכותרת", widget: list, required: false, field: { name: text, label: נקודה, widget: string } }
+              - { name: aboutEyebrow, label: "'על השיעורים' – שורה קטנה", widget: string, required: false }
+              - { name: aboutTitle, label: "'על השיעורים' – כותרת", widget: string, required: false }
+              - { name: aboutText, label: "'על השיעורים' – טקסט", widget: text, required: false }
+              - { name: learnTitle, label: "'מה לומדים' – כותרת", widget: string, required: false }
+              - { name: learnPoints, label: "'מה לומדים' – נקודות", widget: list, required: false, field: { name: text, label: נקודה, widget: string } }
+              - { name: whereTitle, label: "'איפה לומדים' – משפט", widget: string, required: false }
+              - { name: online, label: "שיעור מקוון", widget: string, required: false }
+              - { name: frontal, label: "שיעור פרונטלי", widget: string, required: false }
+              - { name: practiceTitle, label: "'לתרגל לבד' – כותרת", widget: string, required: false }
+              - { name: practiceText, label: "'לתרגל לבד' – טקסט", widget: text, required: false }
+              - { name: contactTitle, label: "יצירת קשר – כותרת", widget: string, required: false }
+              - { name: contactText, label: "יצירת קשר – טקסט", widget: text, required: false }
+              - { name: contactPoints, label: "יצירת קשר – נקודות", widget: list, required: false, field: { name: text, label: נקודה, widget: string } }

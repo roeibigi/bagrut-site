@@ -204,7 +204,8 @@
       var out = [];
       list.reduce(function (p, f) { return p.then(function () { return upload(f).then(function (path) { out.push(path); }); }); }, Promise.resolve())
         .then(function () { busy = false; done(out); changed(); toast('✓ התמונה עלתה. לא לשכוח ללחוץ "שמירה ופרסום"'); })
-        .catch(function (e) { busy = false; status(); if (out.length) { done(out); changed(); } if (e.message !== '401') toast('העלאת התמונה לא הצליחה. נסו שוב.', true); });
+        .catch(function (e) { busy = false; status(); if (out.length) { done(out); changed(); } if (e.message === 'format') toast('את סוג הקובץ הזה אי אפשר להציג באתר. שמרו את התמונה כ־JPG או PNG (או צלמו מסך) ונסו שוב.', true);
+          else if (e.message !== '401') toast('העלאת התמונה לא הצליחה. נסו שוב.', true); });
     };
     inp.click();
   }
@@ -213,7 +214,9 @@
       var r = new FileReader();
       r.onload = function () {
         var url = r.result;
-        if (file.size < 900 * 1024 || !/^image\/(jpeg|png|webp)$/.test(file.type)) return res({ data: url, ext: (file.name.match(/\.(\w+)$/) || [, 'png'])[1].toLowerCase() });
+        var ext = ((file.name.match(/\.(\w+)$/) || [, ''])[1] || '').toLowerCase();
+        var webOk = /^(png|jpe?g|gif|webp|svg)$/.test(ext) && /^image\/(png|jpeg|gif|webp|svg\+xml)$/.test(file.type);
+        if (webOk && (file.size < 900 * 1024 || /^(gif|svg)$/.test(ext))) return res({ data: url, ext: ext });
         var im = new Image();
         im.onload = function () {
           var k = Math.min(1, 1800 / Math.max(im.width, im.height));
@@ -223,7 +226,7 @@
           x.drawImage(im, 0, 0, c.width, c.height);
           res({ data: c.toDataURL('image/jpeg', 0.86), ext: 'jpg' });
         };
-        im.onerror = function () { res({ data: url, ext: 'png' }); };
+        im.onerror = function () { res({ error: 'format' }); };   // e.g. an iPhone HEIC photo the browser can't open
         im.src = url;
       };
       r.readAsDataURL(file);
@@ -231,6 +234,7 @@
   }
   function upload(file) {
     return shrink(file).then(function (o) {
+      if (o.error) { var e = new Error('format'); throw e; }
       var stem = (file.name.replace(/\.\w+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'image').slice(0, 40);
       var name = 'images/' + Date.now() + '-' + stem + '.' + o.ext;
       return gh('/contents/' + name, { method: 'PUT', body: { message: 'העלאת תמונה ' + name, content: o.data.split(',')[1], branch: h.BRANCH } })
