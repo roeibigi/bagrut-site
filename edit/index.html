@@ -102,7 +102,12 @@
 
   // already logged in on this browser? say so, and let them go on or log out – never jump in silently
   function already() {
-    say('הדפדפן הזה כבר מחובר לעריכת האתר.', 'ok');
+    var since = '';
+    try {
+      var d = new Date(JSON.parse(atob(saved.session.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).exp - 90 * 864e5);
+      since = ' (מאז ' + d.toLocaleDateString('he-IL') + ' בשעה ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) + ')';
+    } catch (e) {}
+    say('הדפדפן הזה כבר מחובר לעריכת האתר' + since + '.', 'ok');
     document.getElementById('pw-form').hidden = true;
     document.getElementById('go').hidden = false;
     document.getElementById('logout').hidden = false;

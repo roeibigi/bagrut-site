@@ -74,8 +74,38 @@
   function changed() { dirty = true; saveDraft(); status(); }
 
   // ---------- start ----------
+  // edit mode opens only after the server confirms this browser's saved login.
+  // A login that is no longer valid (e.g. the password was changed) is erased and the normal site is shown.
+  function studentSite() { B.setEditing(false); B.boot(B.defaultLoad); }
+  if (!auth || !(auth.token || auth.session)) { localStorage.removeItem(h.EDITOR_KEY); studentSite(); return; }
+  function verify() {
+    var req = auth.session
+      ? fetch('/api/editor', { method: 'POST', cache: 'no-store',
+          headers: { Authorization: 'Bearer ' + auth.session, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ method: 'GET', path: '/contents/content?ref=' + h.BRANCH }) })
+          .then(function (r) { return r.ok; })
+      : fetch('https://api.github.com/repos/' + h.REPO, { cache: 'no-store', headers: { Authorization: 'token ' + auth.token } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (repo) { return !!(repo && repo.permissions && repo.permissions.push); });
+    return req.catch(function () { return null; });   // null = could not check (no internet)
+  }
+  verify().then(function (ok) {
+    if (ok === false) { localStorage.removeItem(h.EDITOR_KEY); localStorage.removeItem(DRAFT_KEY); }
+    if (!ok) { studentSite(); return; }
+    start();
+  });
+
+  // when this browser logged in: sessions last 90 days, so it is their expiry minus 90 days
+  function loginTime() {
+    try {
+      var exp = JSON.parse(atob(auth.session.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).exp;
+      var d = new Date(exp - 90 * 864e5);
+      return d.toLocaleDateString('he-IL') + ' בשעה ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  function start() {
   B.setEditing(true);
-  if (!auth || !(auth.token || auth.session)) { B.setEditing(false); B.boot(B.defaultLoad); return; }
   addCss();
   toolbar();
   var draft = null;
@@ -94,6 +124,7 @@
       return B.defaultLoad().then(function (d) { S = d.S; T = d.T; return d; });
     });
   }).then(function () { setupPage(); decorate(); status(); }).catch(function () {});
+  }
 
   function rerender() { B.render(S, T); decorate(); }
 
@@ -103,7 +134,8 @@
     bar.className = 'ed-bar';
     bar.innerHTML =
       '<div class="ed-bar-in">' +
-        '<div class="ed-bar-txt"><b>✏️ מצב עריכה</b><span id="ed-status">לחצו על כל טקסט באתר כדי לשנות אותו</span></div>' +
+        '<div class="ed-bar-txt"><b>✏️ מצב עריכה</b><span id="ed-status">לחצו על כל טקסט באתר כדי לשנות אותו</span>' +
+          (auth.session && loginTime() ? '<small class="ed-since">הדפדפן הזה מחובר מאז ' + loginTime() + '</small>' : '') + '</div>' +
         '<div class="ed-bar-btns">' +
           '<button type="button" class="ed-b ed-b-line" id="ed-preview">👁 תצוגת תלמיד</button>' +
           '<button type="button" class="ed-b ed-b-line" id="ed-details">☎ טלפון</button>' +
