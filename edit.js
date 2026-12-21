@@ -95,15 +95,6 @@
     start();
   });
 
-  // when this browser logged in: sessions last 90 days, so it is their expiry minus 90 days
-  function loginTime() {
-    try {
-      var exp = JSON.parse(atob(auth.session.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).exp;
-      var d = new Date(exp - 90 * 864e5);
-      return d.toLocaleDateString('he-IL') + ' בשעה ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-    } catch (e) { return ''; }
-  }
-
   function start() {
   B.setEditing(true);
   addCss();
@@ -134,8 +125,7 @@
     bar.className = 'ed-bar';
     bar.innerHTML =
       '<div class="ed-bar-in">' +
-        '<div class="ed-bar-txt"><b>✏️ מצב עריכה</b><span id="ed-status">לחצו על כל טקסט באתר כדי לשנות אותו</span>' +
-          (auth.session && loginTime() ? '<small class="ed-since">הדפדפן הזה מחובר מאז ' + loginTime() + '</small>' : '') + '</div>' +
+        '<div class="ed-bar-txt"><b>✏️ מצב עריכה</b><span id="ed-status">לחצו על כל טקסט באתר כדי לשנות אותו</span></div>' +
         '<div class="ed-bar-btns">' +
           '<button type="button" class="ed-b ed-b-line" id="ed-preview">👁 תצוגת תלמיד</button>' +
           '<button type="button" class="ed-b ed-b-line" id="ed-details">☎ טלפון</button>' +
