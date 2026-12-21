@@ -275,6 +275,15 @@
     var path = el.getAttribute('data-ed');
     var val = el.innerText.replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
     if (!val) el.innerHTML = '';   // so the placeholder shows
+    if (path === 'group') {
+      var gEl = el.closest('.group'), subj = gEl.getAttribute('data-subject'), oldG = el.getAttribute('data-old');
+      if (!val) return;   // a group needs a name; the old one stays until something is typed
+      T.forEach(function (t) { if (t.subject === subj && h.clean(t.group) === oldG) t.group = val; });
+      el.setAttribute('data-old', val); gEl.setAttribute('data-group', val);
+      var ab = gEl.querySelector('.ed-add'); if (ab) ab.textContent = '+ נושא חדש ב' + val;
+      changed();
+      return;
+    }
     var r = resolve(path);
     if (!r.obj) return;
     var old = h.pick(r.obj, r.key);
@@ -372,6 +381,12 @@
       var name = card.getAttribute('data-subject'), i = +card.getAttribute('data-index');
       var rows = card.querySelector('.rows');
       if (!rows.children.length) rows.appendChild(note('עוד אין נושאים במקצוע הזה'));
+      card.querySelectorAll('.group').forEach(function (g) {
+        var nm = g.querySelector('.g-name'), gname = g.getAttribute('data-group');
+        nm.setAttribute('contenteditable', 'true'); nm.setAttribute('data-ed', 'group'); nm.setAttribute('data-old', gname);
+        nm.setAttribute('data-ph', 'שם הקבוצה'); nm.setAttribute('spellcheck', 'false'); nm.classList.add('ed-line');
+        g.querySelector('.sub-rows').appendChild(addBtn('+ נושא חדש ב' + gname, function () { newTopic(name, g.getAttribute('data-group')); }));
+      });
       rows.insertAdjacentElement('afterend', addBtn('+ נושא חדש ב' + name, function () { newTopic(name); }));
       var hasTopics = T.some(function (t) { return t.subject === name; });
       if (i > -1 && !hasTopics) card.appendChild(xbtn('✕ מחיקת המקצוע', 'למחוק', function () {
@@ -397,12 +412,13 @@
     }));
     $('recent').insertAdjacentElement('beforebegin', note('הרשימה הזו מתעדכנת לבד: מופיעות בה השאלות האחרונות שיש להן סרטון, מצגת או תמונה.'));
   }
-  function newTopic(subject) {
+  function newTopic(subject, group) {
     var n = h.clean(prompt('שם הנושא החדש (למשל: מכניקה, שאלון 582):') || '');
     if (!n) return;
     if (T.some(function (t) { return t.title === n; })) { alert('כבר יש נושא בשם הזה.'); return; }
     var lvl = (S.subjects || []).filter(function (s) { return s.name === subject; })[0];
     var t = { title: n, subject: subject, level: (lvl && lvl.level) || '', intro: '', art: '', questions: [] };
+    if (group) t.group = group;
     T.push(t); changed();
     location.href = h.topicLink(t);
   }
@@ -413,6 +429,8 @@
     if (page === 'topic' && c.t) {
       var p = panel('הגדרות הנושא',
         row('מקצוע', '<select id="ed-subject"></select>') +
+        row('קבוצה', '<input id="ed-group" list="ed-groups" placeholder="לא חובה. למשל: חשמל"><datalist id="ed-groups"></datalist>' +
+          '<div class="ed-hint">נושאים עם אותה קבוצה מופיעים בדף הבית יחד, בשורה אחת שנפתחת בלחיצה. ריק = שורה נפרדת.</div>') +
         row('רמה', '<input id="ed-level" placeholder="למשל: 5 יח״ל">') +
         row('תמונה בראש העמוד', '<div class="ed-inline"><button type="button" class="ed-b ed-b-line" id="ed-topic-img">העלאת תמונה</button>' +
           '<button type="button" class="ed-b ed-b-ghost" id="ed-topic-img-x">הסרת התמונה</button></div>') +
@@ -424,6 +442,16 @@
       if (c.t.subject && names.indexOf(c.t.subject) < 0) names.push(c.t.subject);
       names.forEach(function (n) { var o = document.createElement('option'); o.value = o.textContent = n; if (n === c.t.subject) o.selected = true; subj.appendChild(o); });
       subj.onchange = function () { ctx().t.subject = subj.value; changed(); rerender(); };
+      var groups = {};
+      T.forEach(function (t) { if (t.subject === c.t.subject && h.clean(t.group)) groups[h.clean(t.group)] = 1; });
+      $('ed-groups').innerHTML = Object.keys(groups).map(function (g) { return '<option value="' + h.esc(g) + '">'; }).join('');
+      $('ed-group').value = c.t.group || '';
+      $('ed-group').oninput = function () {
+        var t = ctx().t, v = this.value.trim();
+        if (v) t.group = v; else delete t.group;
+        changed();
+        var cr = $('crumb'); if (cr) cr.textContent = [t.subject, v, t.title].filter(Boolean).join(' · ');
+      };
       $('ed-level').value = c.t.level || '';
       $('ed-level').oninput = function () { ctx().t.level = this.value; changed(); };
       var art = $('ed-art');

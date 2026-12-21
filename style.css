@@ -72,6 +72,15 @@ h2.big { font-size: clamp(28px, 4vw, 38px); }
 .row small { color: var(--text); font-weight: 400; font-size: 14px; }
 .row .go { color: var(--sky); font-weight: 700; white-space: nowrap; }
 .row .count { color: var(--text); font-weight: 400; font-size: 14px; white-space: nowrap; }
+/* a group of topics ("חשמל") that opens on click */
+.group-row { cursor: pointer; user-select: none; }
+.group-row .l { font-weight: 700; }
+.group-row .count { display: inline-flex; align-items: center; gap: 12px; }
+.chev { width: 9px; height: 9px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); margin-top: -4px; transition: transform .2s; }
+.group.open .chev { transform: rotate(135deg); margin-top: 4px; }
+.sub-rows { display: none; flex-direction: column; gap: 8px; margin: 8px 22px 0 0; padding-right: 14px; border-right: 2px dotted var(--line-2); }
+.group.open .sub-rows { display: flex; }
+.sub-rows .row { font-size: 16px; padding: 11px 16px; }
 
 /* steps (home) */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }

@@ -233,10 +233,17 @@
         '<h3' + (i > -1 ? ' data-text="subjects.' + i + '.name"' : '') + '>' + esc(s.name) + '</h3>' +
         (s.level || (editing && i > -1) ? '<span class="chip"' + (i > -1 ? ' data-text="subjects.' + i + '.level"' : '') + '>' + esc(s.level || '') + '</span>' : '') + '</div>' +
         (ICONS[s.icon] ? '<div class="icon-tile">' + ICONS[s.icon] + '</div>' : '') + '</div>' +
-        '<div class="rows">' + list.map(function (t) {
-          var n = t.questions.filter(hasContent).length;
-          return '<a class="row" href="' + topicLink(t) + '"><span class="l">' + esc(t.title) + '</span>' +
-            '<span class="count">' + (n ? n + (n === 1 ? ' שאלה' : ' שאלות') : 'בקרוב') + '</span></a>';
+        '<div class="rows">' + groupTopics(list).map(function (it) {
+          if (!it.group) return topicRow(it.topics[0]);
+          // a group ("חשמל"): one row that opens to show its topics
+          var n = 0;
+          it.topics.forEach(function (t) { n += t.questions.filter(hasContent).length; });
+          return '<div class="group' + (editing ? ' open' : '') + '" data-group="' + esc(it.group) + '" data-subject="' + esc(s.name) + '">' +
+            '<div class="row group-row" role="button" tabindex="0" aria-expanded="' + editing + '">' +
+              '<span class="l"><span class="g-name">' + esc(it.group) + '</span></span>' +
+              '<span class="count">' + it.topics.length + ' נושאים' + (n ? ' · ' + n + (n === 1 ? ' שאלה' : ' שאלות') : '') +
+              '<span class="chev" aria-hidden="true"></span></span></div>' +
+            '<div class="sub-rows">' + it.topics.map(topicRow).join('') + '</div></div>';
         }).join('') + '</div></div>';
     }).join('');
 
@@ -248,6 +255,34 @@
         '<br><small>' + esc(x.t.subject) + ' · ' + esc(x.t.title) + '</small></span></span><span class="go">לשאלה ←</span></a>';
     }).join('') : '<p>השאלות הראשונות יעלו בקרוב.</p>';
   }
+
+  function topicRow(t) {
+    var n = t.questions.filter(hasContent).length;
+    return '<a class="row" href="' + topicLink(t) + '"><span class="l">' + esc(t.title) + '</span>' +
+      '<span class="count">' + (n ? n + (n === 1 ? ' שאלה' : ' שאלות') : 'בקרוב') + '</span></a>';
+  }
+  // topics in their order; topics with the same "group" sit together where the first of them is
+  function groupTopics(list) {
+    var out = [], seen = {};
+    list.forEach(function (t) {
+      var g = clean(t.group);
+      if (!g) { out.push({ topics: [t] }); return; }
+      if (!seen[g]) { seen[g] = { group: g, topics: [] }; out.push(seen[g]); }
+      seen[g].topics.push(t);
+    });
+    return out;
+  }
+  function toggleGroup(e) {
+    var row = e.target.closest && e.target.closest('.group-row');
+    if (!row || editing) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    var g = row.parentNode, open = !g.classList.contains('open');
+    g.classList.toggle('open', open);
+    row.setAttribute('aria-expanded', open);
+  }
+  document.addEventListener('click', toggleGroup);
+  document.addEventListener('keydown', toggleGroup);
 
   function findTopic(T) {
     var name = new URLSearchParams(location.search).get('t');
@@ -272,7 +307,7 @@
       return;
     }
     document.title = t.title + ': שאלות בגרות ב' + (t.subject || '') + ' ' + (t.level || '') + ' | ' + (S.teacherName || '');
-    $('crumb').textContent = [t.subject, t.title].filter(Boolean).join(' · ');
+    $('crumb').textContent = [t.subject, clean(t.group), t.title].filter(Boolean).join(' · ');
     $('t-title').textContent = t.title;
     $('t-intro').textContent = t.intro || '';
     $('t-intro').hidden = !clean(t.intro) && !editing;

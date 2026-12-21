@@ -48,6 +48,7 @@ collections:
                 value_field: "subjects.*.name"
                 display_fields: ["subjects.*.name"]
                 hint: "המקצועות עצמם מוגדרים ב'עמוד הבית, טקסטים ופרטי קשר'."
+              - { name: group, label: קבוצה, widget: string, required: false, hint: "לא חובה. נושאים עם אותה קבוצה (למשל: חשמל) מופיעים בדף הבית בשורה אחת שנפתחת בלחיצה." }
               - { name: level, label: רמה, widget: string, required: false, hint: "למשל: 5 יח״ל" }
               - { name: intro, label: טקסט פתיחה, widget: text, required: false, hint: "משפט או שניים שמופיעים בראש העמוד." }
               - { name: image, label: תמונה לראש העמוד, widget: image, required: false, hint: "לא חובה. אם אין תמונה, יופיע הציור המוכן שנבחר למטה." }

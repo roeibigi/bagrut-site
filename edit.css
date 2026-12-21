@@ -11,6 +11,8 @@ body:not(.ed-on) .ed-only { display: none !important; }
 .ed-on [data-ed]:empty::before { content: attr(data-ph); color: #9aa7b2; font-weight: 400; font-style: italic; }
 .ed-on .dark [data-ed]:empty::before, .ed-on .navy [data-ed]:empty::before { color: #b7c6d3; }
 .ed-on mark[data-ed]:empty { min-width: 120px; }
+.ed-on .sub-rows .ed-add { max-width: none; margin-top: 4px; padding: 7px 12px; font-size: 14px; }
+.ed-on .group-row { cursor: default; }
 .ed-on .chip[data-ed]:empty::before { content: 'רמה'; }
 
 /* bottom bar */
