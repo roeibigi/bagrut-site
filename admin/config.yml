@@ -70,6 +70,7 @@ collections:
                 summary: "{{fields.title}}"
                 fields:
                   - { name: title, label: כותרת השאלה, widget: string, hint: "למשל: בגרות 2026 שאלה 1" }
+                  - { name: exam, label: מבחן, widget: string, required: false, hint: "לא חובה. למשל: קיץ 2026. שאלות עם אותו מבחן מופיעות יחד בכפתור 'לפי מבחנים'." }
                   - { name: video, label: קישור לסרטון, widget: string, required: false, hint: "מדביקים קישור לסרטון מגוגל דרייב או מיוטיוב. בדרייב: שיתוף ← כל מי שיש לו את הקישור ← העתקת קישור." }
                   - { name: slides, label: קישור למצגת, widget: string, required: false, hint: "קישור למצגת Google Slides. במצגת: קובץ ← שיתוף ← פרסום באינטרנט ← העתקה." }
                   - { name: pdf, label: קישור ל-PDF בדרייב, widget: string, required: false }

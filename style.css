@@ -195,3 +195,11 @@ footer.foot { padding: 28px 0 84px; text-align: center; color: #666; font-size: 
 .format { flex: 0 1 300px; display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-right: 3px solid var(--sky); border-radius: 4px; padding: 14px 20px; color: var(--ink); font-weight: 500; }
 .practice { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
 @media (max-width: 560px) { .learn-subjects { grid-template-columns: 1fr; } }
+
+/* "לפי נושאים" / "לפי מבחנים" on a subject card */
+.view-tabs { display: flex; gap: 4px; background: var(--ground); padding: 4px; border-radius: 8px; }
+.view-tabs button { flex: 1; font: inherit; font-size: 15px; font-weight: 700; color: var(--blue); background: transparent; border: 0; border-radius: 6px; padding: 9px 10px; cursor: pointer; }
+.view-tabs button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(27,58,82,.18); }
+.view-tabs button:focus-visible { outline: 2px solid var(--sky); outline-offset: 1px; }
+.pane-empty { margin: 0; padding: 14px 16px; border: 2px dashed var(--line-2); border-radius: 6px; font-size: 15px; color: var(--text); }
+.num-row .topic-of { font-weight: 400; font-size: 14px; color: var(--text); }

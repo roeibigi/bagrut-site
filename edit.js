@@ -494,6 +494,8 @@
     if (page === 'question' && c.q) {
       var q = c.q;
       var p2 = panel('מה יש בשאלה',
+        row('מבחן', '<input id="ed-exam" list="ed-exams" placeholder="לא חובה. למשל: קיץ 2026"><datalist id="ed-exams"></datalist>' +
+          '<div class="ed-hint">שאלות עם אותו מבחן מופיעות יחד בדף הבית, בכפתור "לפי מבחנים". כותבים בדיוק אותו דבר בכל השאלות של אותו מבחן.</div>') +
         row('קישור לסרטון', '<input id="ed-video" dir="ltr" placeholder="מדביקים כאן קישור מגוגל דרייב או מיוטיוב">' +
           '<div class="ed-hint">בדרייב: קליק ימני על הסרטון ← שיתוף ← "כל מי שיש לו את הקישור" ← העתקת קישור</div><div class="ed-check" id="ed-video-ok"></div>') +
         row('קישור למצגת', '<input id="ed-slides" dir="ltr" placeholder="קישור למצגת Google Slides (לא חובה)">' +
@@ -511,6 +513,11 @@
           clearTimeout(timer); timer = setTimeout(rerender, 700);
         };
       });
+      var exams = {};
+      T.forEach(function (t) { if (t.subject === c.t.subject) t.questions.forEach(function (x) { if (h.clean(x.exam)) exams[h.clean(x.exam)] = 1; }); });
+      $('ed-exams').innerHTML = Object.keys(exams).map(function (e) { return '<option value="' + h.esc(e) + '">'; }).join('');
+      $('ed-exam').value = q.exam || '';
+      $('ed-exam').oninput = function () { var v = this.value.trim(), x = ctx().q; if (v) x.exam = v; else delete x.exam; changed(); };
       $('ed-tip').value = q.tip || '';
       $('ed-tip').oninput = function () { ctx().q.tip = this.value; changed(); clearTimeout(timer); timer = setTimeout(rerender, 500); };
       $('ed-add-img').onclick = function () {
@@ -558,7 +565,7 @@
       var ok = h.hasContent(q);
       return '<div class="num-row ed-qrow"><span class="n">' + h.two(i + 1) + '</span>' +
         '<span class="t ed-line" data-ed="t.questions.' + i + '.title" contenteditable="true" spellcheck="false" data-ph="כותרת השאלה">' + h.esc(q.title) + '</span>' +
-        '<span class="ed-x ed-state ' + (ok ? 'ok' : '') + '">' + (ok ? 'מוכנה' : 'עוד אין תוכן – התלמידים יראו "בקרוב"') + '</span>' +
+        '<span class="ed-x ed-state ' + (ok ? 'ok' : '') + '">' + (ok ? 'מוכנה' : 'עוד אין תוכן – התלמידים יראו "בקרוב"') + (h.clean(q.exam) ? ' · ' + h.esc(h.clean(q.exam)) : '') + '</span>' +
         '<span class="ed-x ed-tools">' +
           '<a class="ed-b ed-b-blue" href="' + h.qLink(c.t, i) + '">עריכת השאלה ←</a>' +
           '<button type="button" class="ed-mini" data-act="up" data-i="' + i + '" title="למעלה"' + (i ? '' : ' disabled') + '>▲</button>' +
