@@ -18,11 +18,58 @@
       "questions": [
         {
           "title": "בגרות 2026 שאלה 1",
-          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vTRoqOpXMH2OsmgY4N4AAm7QpXu8bYKb9L3JSaSjR0wcPstM8EAH0nUrOVBKCUWk2HBCQEGrnEPLdpb/pub?start=false&loop=false&delayms=3000"
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vTRoqOpXMH2OsmgY4N4AAm7QpXu8bYKb9L3JSaSjR0wcPstM8EAH0nUrOVBKCUWk2HBCQEGrnEPLdpb/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא שדה חשמלי",
+          "exam": "2026"
         },
         {
           "title": "בגרות 2025 שאלה 1",
-          "slides": "https://docs.google.com/presentation/d/1dzzuJdUKsCijH39ccsV6PoEt0QeFMuUc1h-zmZBj_IM/edit?usp=drive_link"
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vR-VvyTAPcf9iyLIVP4PxydyHwbjFsj12bPCw7BKCsUjHPmN3-fcEfAXHm88rqZVGf5Y6GlgP1-pkvF/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא כוח חשמלי",
+          "exam": "2025"
+        },
+        {
+          "title": "בגרות 2026 שאלה 2",
+          "tip": "שאלה בנושא פוטנציאל חשמלי",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vRGqN49m0q24fxNJ420XngFvA3t9aIjlt-MSyr3Q8yyqZLGQ-tfQoGqI8iER_hEFEfciO7tArXwdxNg/pub?start=false&loop=false&delayms=3000",
+          "exam": "2026"
+        },
+        {
+          "title": "בגרות 2024 שאלה 2",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vSoB1BDMm8g7hXYLsIs0fshvEspHMKcRJC8-vlRrmhi55wZ-93Xv6XEAO2puh6E8uT6bOCiZio2nuU4/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא פוטנציאל חשמלי",
+          "exam": "2024"
+        },
+        {
+          "title": "בגרות 2024 שאלה 1",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vSZ-0OsoSgDRBD41t86WQ2_E3scBtflCcEZV8GbXlgu3Ct8-tWWvqdcfFq7i3RITxEdfNNcsbl0VN2L/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא שדה חשמלי",
+          "exam": "2024"
+        },
+        {
+          "title": "בגרות 2019 שאלה 1",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vRDi9Io-NgWGK6Fb82BJvatnj8PdR1qpz-ZzRwQ1OcHL2ye7VsgG5U6mjYD7WBJS4r0U_0d7ziMFCBp/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא שדה חשמלי ופוטנציאל חשמלי",
+          "exam": "2019"
+        },
+        {
+          "title": "בגרות 2014 שאלה 1",
+          "video": "",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vSZ-0OsoSgDRBD41t86WQ2_E3scBtflCcEZV8GbXlgu3Ct8-tWWvqdcfFq7i3RITxEdfNNcsbl0VN2L/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא שדה ופוטנציאל חשמלי",
+          "exam": "2014"
+        },
+        {
+          "title": "בגרות 2013 שאלה 1",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vQ2LvDEzGvDbEwrnvN2zwFxbGIF_I-cZqcpcW3jvrxVafrPNTv8YGyt1SMy-iCrdr3gWylLkY0Zk-w9/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא פוטנציאל חשמלי",
+          "exam": "2013"
+        },
+        {
+          "title": "בגרות 2011 שאלה 1",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vQl6b3SIuQktyNhdx9uIHQp6eGkYXNcrgTE_jm7Xa7ooFByyWOFAmbgto6Rr6ojmJfy9eWQENJGJxl0/pub?start=false&loop=false&delayms=3000",
+          "tip": "שאלה בנושא פוטנציאל חשמלי",
+          "exam": "2011"
         }
       ]
     },
