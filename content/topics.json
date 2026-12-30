@@ -137,7 +137,18 @@
       "level": "5 יח״ל",
       "intro": "",
       "art": "",
-      "questions": [],
+      "questions": [
+        {
+          "title": "בגרות 2024 שאלה 5",
+          "exam": "2024",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vR4-bUzTgVfx_s2LcmEpNJoTucuDtI8d-3za8tPLRwK5py3vQCwefIBtpLd-7MbwAKD4JtFq0CTyOFq/pub?start=false&loop=false&delayms=3000"
+        },
+        {
+          "title": "בגרות 2026 שאלה 4",
+          "exam": "2026",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vT87f9J8OEqRKzMS3UodEWcNird9h-9jMQBk7cXHnZk5Kk5g9wJyLJ-egblwmL7xrgYgweXIqPS0jLg/pub?start=false&loop=false&delayms=3000"
+        }
+      ],
       "group": "מכניקה"
     }
   ]
