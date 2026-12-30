@@ -1,14 +1,6 @@
 {
   "topics": [
     {
-      "title": "מכניקה",
-      "subject": "פיזיקה",
-      "level": "5 יח״ל",
-      "art": "motion",
-      "intro": "שאלות בגרות במכניקה: קינמטיקה, כוחות, אנרגיה ותנע.",
-      "questions": []
-    },
-    {
       "title": "אלקטרוסטטיקה",
       "subject": "פיזיקה",
       "group": "חשמל",
@@ -74,15 +66,6 @@
       ]
     },
     {
-      "title": "פוטנציאל",
-      "subject": "פיזיקה",
-      "group": "חשמל",
-      "level": "5 יח״ל",
-      "art": "charges",
-      "intro": "שאלות בגרות בפוטנציאל חשמלי, אנרגיה פוטנציאלית חשמלית ועבודה בשדה חשמלי.",
-      "questions": []
-    },
-    {
       "title": "מעגל חשמלי",
       "subject": "פיזיקה",
       "group": "חשמל",
@@ -122,6 +105,40 @@
       "art": "curve",
       "intro": "שאלות בגרות משאלון 582, לפי מועדים.",
       "questions": []
+    },
+    {
+      "title": "מעגל אופקי",
+      "subject": "פיזיקה",
+      "level": "5 יח״ל",
+      "intro": "",
+      "art": "",
+      "questions": [
+        {
+          "title": "בגרות 2022 שאלה 3",
+          "exam": "2022",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vSC6bEpLk7VDJS2do3ANEKSViIvIlhKMPLpozbnA7PuEC1g8jvV_nq2KxiKehgPR9giZ5GP2XDGHY5V/pub?start=false&loop=false&delayms=3000"
+        },
+        {
+          "title": "מבחן 2024 שאלה 3",
+          "exam": "2024",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vQ-h7cdKBEw96uJa4wEiBvEUvEtED3gCK5blmPZA1_0xFucz_wxGwkBHckqvlWIn_ArByh3LyWPRa3-/pub?start=false&loop=false&delayms=3000"
+        },
+        {
+          "title": "מבחן 2025 שאלה 3",
+          "exam": "2025",
+          "slides": "https://docs.google.com/presentation/d/e/2PACX-1vTUzMBYgUGdUCYZBTClvZ5K8P1CuaB1MVrRAR_XQ3wMyTezsSaXZ8EJ6tW6VZbwljp5xr9pB2ta3MQF/pub?start=false&loop=false&delayms=3000"
+        }
+      ],
+      "group": "מכניקה"
+    },
+    {
+      "title": "עבודה ואנרגיה",
+      "subject": "פיזיקה",
+      "level": "5 יח״ל",
+      "intro": "",
+      "art": "",
+      "questions": [],
+      "group": "מכניקה"
     }
   ]
 }
