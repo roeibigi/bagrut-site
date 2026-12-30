@@ -9,7 +9,8 @@
   var API = 'https://api.github.com/repos/' + h.REPO;
   var DRAFT_KEY = 'bagrut-draft';
   var FILES = { settings: 'content/settings.json', topics: 'content/topics.json' };
-  var ARTS = [['', 'בלי ציור'], ['charges', 'מטענים ושדה חשמלי'], ['circuit', 'מעגל חשמלי'], ['motion', 'כוחות ותנועה'], ['curve', 'גרף פונקציה']];
+  var ARTS = [['none', 'בלי ציור'], ['charges', 'מטענים ושדה חשמלי'], ['circuit', 'מעגל חשמלי'], ['motion', 'כוחות ותנועה'],
+    ['circle', 'תנועה במעגל אופקי'], ['energy', 'עבודה ואנרגיה'], ['curve', 'גרף פונקציה']];
   var PH = {   // what an empty text shows while editing
     teacherName: 'שם המורה', teacherRole: 'תיאור קצר (למשל: מורה פרטי למתמטיקה ופיזיקה)', brandTagline: 'שורה מתחת לשם',
     'home.heroEyebrow': 'שורה קטנה מעל הכותרת', 'home.heroTitle': 'כותרת', 'home.heroHighlight': 'מילים מודגשות',
@@ -484,10 +485,14 @@
       $('ed-level').value = c.t.level || '';
       $('ed-level').oninput = function () { ctx().t.level = this.value; changed(); };
       var art = $('ed-art');
-      ARTS.forEach(function (a) { var o = document.createElement('option'); o.value = a[0]; o.textContent = a[1]; if ((c.t.art || '') === a[0]) o.selected = true; art.appendChild(o); });
+      ARTS.forEach(function (a) { var o = document.createElement('option'); o.value = a[0]; o.textContent = a[1]; art.appendChild(o); });
       art.onchange = function () { var t = ctx().t; t.art = art.value; t.image = ''; changed(); rerender(); };
       $('ed-topic-img').onclick = function () { pickImages(false, function (paths) { ctx().t.image = paths[0]; rerender(); }); };
-      $('ed-topic-img-x').onclick = function () { ctx().t.image = ''; changed(); rerender(); };
+      $('ed-topic-img-x').onclick = function () {   // removes what is shown now: the image, or the drawing
+        var t = ctx().t;
+        if (t.image) t.image = ''; else t.art = 'none';
+        changed(); rerender();
+      };
       $('ed-del-topic').onclick = function () {
         var t = ctx().t;
         if (!confirm('למחוק את הנושא "' + t.title + '" ואת כל ' + t.questions.length + ' השאלות שבו?')) return;
@@ -559,6 +564,7 @@
     editable($('t-title'), 't.title');
     editable($('t-intro'), 't.intro', true);
     var art = $('t-art');
+    $('ed-art').value = h.artOf(c.t) || 'none';   // the list always shows the drawing that is on the page
     if (!art.innerHTML) art.appendChild(note('אין תמונה. אפשר להעלות תמונה או לבחור ציור ב"הגדרות הנושא" למטה.'));
     // the list of questions: rename, reorder, delete, add
     var nums = $('nums'), qs = c.t.questions;

@@ -20,28 +20,55 @@
     charges: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
       '<path d="M20 100h50M270 100h50M48 60l30 25M48 140l30-25M292 60l-30 25M292 140l-30-25" stroke="#57a2d5" stroke-width="2" stroke-dasharray="5 5"/>' +
       '<path d="M110 100h120M110 92C150 30 190 30 230 92M110 108c40 62 80 62 120 0M110 96c40-38 80-38 120 0M110 104c40 38 80 38 120 0" stroke="#57a2d5" stroke-width="2.5"/>' +
-      '<path d="M165 20l8 5-8 5M165 46l8 5-8 5M165 95l8 5-8 5M165 144l8 5-8 5M165 170l8 5-8 5" stroke="#1b3a52" stroke-width="2.5"/>' +
+      '<path d="M166 40.5l8 5-8 5M166 62.5l8 5-8 5M166 95l8 5-8 5M166 127.5l8 5-8 5M166 149.5l8 5-8 5" stroke="#1b3a52" stroke-width="2.5"/>' +
       '<circle cx="100" cy="100" r="26" fill="#57a2d5" stroke="#1b3a52" stroke-width="3"/><path d="M100 86v28M86 100h28" stroke="#fff" stroke-width="4"/>' +
       '<circle cx="240" cy="100" r="26" fill="#1b3a52"/><path d="M226 100h28" stroke="#fff" stroke-width="4"/>' +
-      '<text x="100" y="158" text-anchor="middle" font-family="Rubik,Arial" font-style="italic" font-weight="700" font-size="17" fill="#1b3a52">q+</text>' +
-      '<text x="240" y="158" text-anchor="middle" font-family="Rubik,Arial" font-style="italic" font-weight="700" font-size="17" fill="#1b3a52">q−</text>' +
-      '<text x="170" y="210" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="18" fill="#1b3a52">E</text></svg>',
+      '<text x="100" y="158" text-anchor="middle" font-family="Rubik,Arial" font-style="italic" font-weight="700" font-size="17" fill="#1b3a52">+q</text>' +
+      '<text x="240" y="158" text-anchor="middle" font-family="Rubik,Arial" font-style="italic" font-weight="700" font-size="17" fill="#1b3a52">−q</text>' +
+      '<text x="170" y="186" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="18" fill="#1b3a52">E</text></svg>',
     circuit: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
-      '<path d="M60 40h90M190 40h90v140H60V40" stroke="#1b3a52" stroke-width="3"/>' +
+      '<path d="M60 100V40h90M190 40h90v140H60v-60" stroke="#1b3a52" stroke-width="3"/>' +
       '<path d="M150 40l6-12 8 24 8-24 8 24 6-12h4" stroke="#57a2d5" stroke-width="3" stroke-linejoin="round"/>' +
-      '<rect x="44" y="92" width="32" height="36" fill="#fff"/><path d="M44 100h32M52 120h16" stroke="#1b3a52" stroke-width="4"/>' +
-      '<circle cx="280" cy="110" r="20" fill="#fff" stroke="#57a2d5" stroke-width="3"/><text x="280" y="117" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="18" fill="#1b3a52">A</text>' +
-      '<path d="M120 180l20-8v16zM220 32l-20 8 20 8" fill="#57a2d5"/>' +
+      '<path d="M44 100h32M52 120h16" stroke="#1b3a52" stroke-width="4"/>' +
+      '<circle cx="280" cy="110" r="20" fill="#fff" stroke="#57a2d5" stroke-width="3"/><text x="280" y="116" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="18" fill="#1b3a52">A</text>' +
+      '<path d="M118 180l20-8v16zM232 40l-20-8v16z" fill="#57a2d5"/>' +
       '<text x="170" y="22" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">R</text>' +
-      '<text x="96" y="114" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">ε</text></svg>',
+      '<text x="88" y="116" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">ε</text></svg>',
     motion: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
-      '<path d="M30 180h280" stroke="#1b3a52" stroke-width="3"/><path d="M30 180L250 70" stroke="#1b3a52" stroke-width="2" stroke-dasharray="6 6"/>' +
-      '<rect x="120" y="96" width="56" height="44" fill="#57a2d5" stroke="#1b3a52" stroke-width="3" transform="rotate(-26.5 148 118)"/>' +
-      '<path d="M148 118v62M148 118l-36 18M148 118l60-30" stroke="#1b3a52" stroke-width="3"/>' +
-      '<path d="M148 180l-6-12h12zM112 136l7 11 4-12zM208 88l-13 0 7 10z" fill="#1b3a52"/>' +
-      '<text x="160" y="200" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">mg</text>' +
-      '<text x="212" y="80" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">F</text>' +
-      '<text x="88" y="150" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">N</text></svg>',
+      '<path d="M40 186H300V56z" fill="#57a2d5" fill-opacity=".15" stroke="#1b3a52" stroke-width="3" stroke-linejoin="round"/>' +
+      '<rect x="118.9" y="82.6" width="56" height="44" fill="#57a2d5" stroke="#1b3a52" stroke-width="3" transform="rotate(-26.57 146.9 104.6)"/>' +
+      '<path d="M146.9 104.6L146.9 154.6" stroke="#1b3a52" stroke-width="3"/><path d="M146.9 166.6L140.9 154.6L152.9 154.6z" fill="#1b3a52"/>' +
+      '<path d="M146.9 104.6L127.5 65.7" stroke="#1b3a52" stroke-width="3"/><path d="M122.1 55L132.8 63.1L122.1 68.4z" fill="#1b3a52"/>' +
+      '<path d="M146.9 104.6L195.2 80.5" stroke="#1b3a52" stroke-width="3"/><path d="M205.9 75.1L197.9 85.8L192.5 75.1z" fill="#1b3a52"/>' +
+      '<text x="156.9" y="166.6" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">mg</text>' +
+      '<text x="100.1" y="63" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">N</text>' +
+      '<text x="211.9" y="77.1" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">F</text></svg>',
+    circle: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
+      '<path d="M104 18h90" stroke="#1b3a52" stroke-width="3"/><path d="M108 17l9-9M122 17l9-9M136 17l9-9M150 17l9-9M164 17l9-9M178 17l9-9" stroke="#1b3a52" stroke-width="2"/>' +
+      '<ellipse cx="149" cy="146" rx="104" ry="26.9" fill="#57a2d5" fill-opacity=".15"/>' +
+      '<path d="M45 146A104 26.9 0 0 1 253 146" stroke="#57a2d5" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M45 146A104 26.9 0 0 0 253 146" stroke="#57a2d5" stroke-width="2.5"/>' +
+      '<path d="M149 18V146" stroke="#1b3a52" stroke-width="2" stroke-dasharray="5 5"/>' +
+      '<path d="M149 18L228.7 163.3M149 146L228.7 163.3M149 50A32 32 0 0 0 164.4 46.1" stroke="#1b3a52" stroke-width="2"/><circle cx="149" cy="146" r="3.5" fill="#1b3a52"/>' +
+      '<path d="M228.7 163.3L266.1 151.8" stroke="#57a2d5" stroke-width="3.5"/><path d="M277.5 148.2L267.8 157.5L264.3 146z" fill="#57a2d5"/>' +
+      '<path d="M228.7 163.3L206.8 123.4" stroke="#1b3a52" stroke-width="4"/><path d="M201 112.9L212 120.5L201.5 126.3z" fill="#1b3a52"/>' +
+      '<path d="M228.7 163.3L228.7 195.7" stroke="#1b3a52" stroke-width="4"/><path d="M228.7 207.7L222.7 195.7L234.7 195.7z" fill="#1b3a52"/>' +
+      '<circle cx="228.7" cy="163.3" r="12" fill="#57a2d5" stroke="#1b3a52" stroke-width="3"/>' +
+      '<text x="161" y="68" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="16" fill="#1b3a52">θ</text>' +
+      '<text x="185" y="146" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">r</text>' +
+      '<text x="210" y="116.9" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">T</text>' +
+      '<text x="238.7" y="209.7" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">mg</text>' +
+      '<text x="283.5" y="152.2" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">v</text></svg>',
+    energy: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
+      '<path d="M22 62h82C150 62 156 186 208 186h110v20H22z" fill="#57a2d5" fill-opacity=".15"/><path d="M22 62h82C150 62 156 186 208 186h110" stroke="#1b3a52" stroke-width="3"/>' +
+      '<path d="M22 186h186" stroke="#1b3a52" stroke-width="2" stroke-dasharray="5 5"/>' +
+      '<path d="M36 72V177" stroke="#1b3a52" stroke-width="2.5"/><path d="M36 64l5 10H31zM36 185l5-10H31z" fill="#1b3a52"/>' +
+      '<rect x="50" y="35" width="30" height="24" fill="#57a2d5" stroke="#1b3a52" stroke-width="3"/><rect x="226" y="159" width="30" height="24" fill="#57a2d5" stroke="#1b3a52" stroke-width="3"/>' +
+      '<rect x="152.5" y="105.9" width="30" height="24" stroke="#1b3a52" stroke-width="2" stroke-dasharray="4 4" transform="rotate(66.1 167.5 117.9)"/>' +
+      '<path d="M260 171L296 171" stroke="#57a2d5" stroke-width="3.5"/><path d="M308 171L296 177L296 165z" fill="#57a2d5"/>' +
+      '<text x="46" y="130" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">h</text>' +
+      '<text x="90" y="52" font-family="Rubik,Arial" font-weight="700" font-size="15" fill="#1b3a52">v<tspan dy="4" font-size="11">0</tspan><tspan dy="-4"> = 0</tspan></text>' +
+      '<text x="282" y="161" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">v</text>' +
+      '<text x="246" y="84" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">W = mgh = ½mv²</text></svg>',
     curve: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
       '<path d="M40 190h270M60 20v190" stroke="#1b3a52" stroke-width="2.5"/>' +
       '<path d="M66 180c40 0 50-130 100-130s60 110 130 110" stroke="#57a2d5" stroke-width="4" stroke-linecap="round"/>' +
@@ -51,6 +78,14 @@
       '<text x="68" y="30" font-family="Rubik,Arial" font-style="italic" font-weight="700" font-size="17" fill="#1b3a52">y</text>' +
       '<text x="178" y="40" font-family="Rubik,Arial" font-weight="700" font-size="16" fill="#1b3a52">f′(x)=0</text></svg>'
   };
+
+  // a topic without an image and without a chosen drawing gets one by its name ("none" = the teacher chose to have no drawing)
+  var ART_BY_NAME = [[/מעגל(ית)? אופקי/, 'circle'], [/עבודה ואנרגיה/, 'energy']];
+  function artOf(t) {
+    if (t.art) return t.art;
+    var m = ART_BY_NAME.filter(function (x) { return x[0].test(t.title); })[0];
+    return m ? m[1] : '';
+  }
 
   // ---------- helpers ----------
   function esc(s) {
@@ -181,7 +216,7 @@
     localMedia: LOCAL_MEDIA,
     h: { esc: esc, clean: clean, pick: pick, two: two, hasContent: hasContent, topicLink: topicLink, qLink: qLink,
          media: media, img: img, videoEmbed: videoEmbed, slidesEmbed: slidesEmbed, pdfEmbed: pdfEmbed, findTopic: findTopic, findQuestion: findQuestion,
-         ART: ART, ICONS: ICONS, REPO: REPO, BRANCH: BRANCH, EDITOR_KEY: EDITOR_KEY }
+         ART: ART, artOf: artOf, ICONS: ICONS, REPO: REPO, BRANCH: BRANCH, EDITOR_KEY: EDITOR_KEY }
   };
 
   // only the teacher (after logging in at /edit/) loads the editor; students never do
@@ -386,8 +421,8 @@
     if (clean(t.image)) {
       art.classList.add('photo');
       art.innerHTML = img(t.image, '');
-    } else if (ART[t.art]) {
-      art.innerHTML = ART[t.art];
+    } else if (ART[artOf(t)]) {
+      art.innerHTML = ART[artOf(t)];
     } else {
       art.innerHTML = '';
       art.hidden = !editing;

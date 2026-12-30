@@ -60,7 +60,10 @@ collections:
                   - { label: "מטענים ושדה חשמלי", value: charges }
                   - { label: "מעגל חשמלי", value: circuit }
                   - { label: "כוחות ותנועה", value: motion }
+                  - { label: "תנועה במעגל אופקי", value: circle }
+                  - { label: "עבודה ואנרגיה", value: energy }
                   - { label: "גרף פונקציה", value: curve }
+                  - { label: "בלי ציור", value: none }
               - name: questions
                 label: שאלות
                 label_singular: שאלה
