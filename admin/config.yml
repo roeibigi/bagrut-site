@@ -132,7 +132,6 @@ collections:
                   - { name: title, label: כותרת השלב, widget: string }
                   - { name: text, label: הסבר, widget: text, required: false }
               - { name: subjectsTitle, label: "כותרת מעל המקצועות", widget: string, required: false }
-              - { name: recentTitle, label: "כותרת מעל השאלות האחרונות", widget: string, required: false }
               - { name: contactTitle, label: "אזור יצירת קשר – כותרת", widget: string, required: false }
               - { name: contactText, label: "אזור יצירת קשר – טקסט", widget: text, required: false }
               - name: contactPoints

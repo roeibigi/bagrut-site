@@ -68,9 +68,17 @@
     return !!(clean(q.video) || clean(q.slides) || clean(q.pdf) || (q.images && q.images.length));
   }
   function topicLink(t) { return 'topic.html?t=' + encodeURIComponent(t.title); }
-  function qLink(t, i, exam) { return 'question.html?t=' + encodeURIComponent(t.title) + '&i=' + i + (exam ? '&e=' + encodeURIComponent(exam) : ''); }
-  // exams: a question may have an "exam" (e.g. "קיץ 2026"); questions with the same exam are shown together
-  function examLink(subject, exam) { return 'topic.html?s=' + encodeURIComponent(subject) + '&e=' + encodeURIComponent(exam); }
+  // the title is part of the link, so a link that was already sent keeps opening the same question after the order changes
+  function qLink(t, i, exam) {
+    return 'question.html?t=' + encodeURIComponent(t.title) + '&q=' + encodeURIComponent(t.questions[i].title || '') + '&i=' + i +
+      (exam ? '&e=' + encodeURIComponent(exam) : '');
+  }
+  // exams: a question may have an "exam" (e.g. "קיץ 2026"); questions with the same exam are shown together.
+  // Every section is an exam paper of its own: a group of topics ("חשמל", "מכניקה"), or a topic without a group ("שאלון 581").
+  function sectionOf(t) { return clean(t.group) || t.title; }
+  function examLink(subject, section, exam) {
+    return 'topic.html?s=' + encodeURIComponent(subject) + '&g=' + encodeURIComponent(section) + '&e=' + encodeURIComponent(exam);
+  }
   function yearOf(name) { var m = String(name).match(/\d{4}/); return m ? +m[0] : 0; }
   function examsOf(topics) {   // [{name, n}] newest year first
     var m = {}, out = [];
@@ -80,9 +88,9 @@
     }); });
     return out.sort(function (a, b) { return yearOf(b.name) - yearOf(a.name) || a.name.localeCompare(b.name, 'he'); });
   }
-  function examQuestions(T, subject, exam) {   // [{t, q, i}] by question title (שאלה 1, 2, … 10)
+  function examQuestions(T, subject, section, exam) {   // [{t, q, i}] by question number (שאלה 1, 2, … 10); no section = the whole subject
     var out = [];
-    T.forEach(function (t) { if (t.subject === subject) t.questions.forEach(function (q, i) {
+    T.forEach(function (t) { if (t.subject === subject && (!section || sectionOf(t) === section)) t.questions.forEach(function (q, i) {
       if (clean(q.exam) === exam && (hasContent(q) || editing)) out.push({ t: t, q: q, i: i });
     }); });
     function num(q) { var m = String(q.title).match(/שאלה\s*(\d+)/); return m ? +m[1] : 1e9; }
@@ -172,7 +180,7 @@
     setEditing: function (v) { editing = !!v; },
     localMedia: LOCAL_MEDIA,
     h: { esc: esc, clean: clean, pick: pick, two: two, hasContent: hasContent, topicLink: topicLink, qLink: qLink,
-         media: media, img: img, videoEmbed: videoEmbed, slidesEmbed: slidesEmbed, pdfEmbed: pdfEmbed, findTopic: findTopic,
+         media: media, img: img, videoEmbed: videoEmbed, slidesEmbed: slidesEmbed, pdfEmbed: pdfEmbed, findTopic: findTopic, findQuestion: findQuestion,
          ART: ART, ICONS: ICONS, REPO: REPO, BRANCH: BRANCH, EDITOR_KEY: EDITOR_KEY }
   };
 
@@ -260,22 +268,18 @@
           // a group ("חשמל"): one row that opens to show its topics
           var n = 0;
           it.topics.forEach(function (t) { n += t.questions.filter(hasContent).length; });
-          return '<div class="group' + (editing ? ' open' : '') + '" data-group="' + esc(it.group) + '" data-subject="' + esc(s.name) + '">' +
-            '<div class="row group-row" role="button" tabindex="0" aria-expanded="' + editing + '">' +
-              '<span class="l"><span class="g-name">' + esc(it.group) + '</span></span>' +
-              '<span class="count">' + it.topics.length + ' נושאים' + (n ? ' · ' + n + (n === 1 ? ' שאלה' : ' שאלות') : '') +
-              '<span class="chev" aria-hidden="true"></span></span></div>' +
-            '<div class="sub-rows">' + it.topics.map(topicRow).join('') + '</div></div>';
+          return openRow(s.name, it.group, it.topics.length + (it.topics.length === 1 ? ' נושא' : ' נושאים') +
+            (n ? ' · ' + n + (n === 1 ? ' שאלה' : ' שאלות') : ''), it.topics.map(topicRow).join(''));
         }).join('') + '</div></div>' + examPane(s.name, list) + '</div>';
     }).join('');
-
-    var all = [];
-    T.forEach(function (t) { t.questions.forEach(function (q, i) { if (hasContent(q)) all.push({ t: t, q: q, i: i }); }); });
-    all = all.slice(-6).reverse();
-    $('recent').innerHTML = all.length ? all.map(function (x) {
-      return '<a class="row" href="' + qLink(x.t, x.i) + '"><span class="l"><span>' + esc(x.q.title) +
-        '<br><small>' + esc(x.t.subject) + ' · ' + esc(x.t.title) + '</small></span></span><span class="go">לשאלה ←</span></a>';
-    }).join('') : '<p>השאלות הראשונות יעלו בקרוב.</p>';
+  }
+  // a row that opens on click to show the rows inside it (always open while editing)
+  function openRow(subject, name, count, inner) {
+    return '<div class="group' + (editing ? ' open' : '') + '" data-group="' + esc(name) + '" data-subject="' + esc(subject) + '">' +
+      '<div class="row group-row" role="button" tabindex="0" aria-expanded="' + editing + '">' +
+        '<span class="l"><span class="g-name">' + esc(name) + '</span></span>' +
+        '<span class="count">' + count + '<span class="chev" aria-hidden="true"></span></span></div>' +
+      '<div class="sub-rows">' + inner + '</div></div>';
   }
 
   // "לפי נושאים" / "לפי מבחנים" – shown when the subject has exams (and always while editing)
@@ -290,12 +294,15 @@
   }
   function examPane(subject, list) {
     if (!hasTabs(list)) return '';
-    var ex = examsOf(list);
-    return '<div class="pane" data-pane="exams"' + (paneHidden(subject, list, 'exams') ? ' hidden' : '') + '><div class="rows">' +
-      (ex.length ? ex.map(function (x) {
-        return '<a class="row" href="' + examLink(subject, x.name) + '"><span class="l">' + esc(x.name) + '</span>' +
+    var rows = groupTopics(list).map(function (it) {
+      var section = sectionOf(it.topics[0]), ex = examsOf(it.topics);
+      return ex.length ? openRow(subject, section, ex.length + (ex.length === 1 ? ' מבחן' : ' מבחנים'), ex.map(function (x) {
+        return '<a class="row" href="' + examLink(subject, section, x.name) + '"><span class="l">' + esc(x.name) + '</span>' +
           '<span class="count">' + x.n + (x.n === 1 ? ' שאלה' : ' שאלות') + '</span></a>';
-      }).join('') : '<p class="pane-empty">עוד לא סומנו מבחנים. בעמוד של כל שאלה כותבים בשדה "מבחן" את המועד, למשל: קיץ 2026, וכל השאלות של אותו מבחן יופיעו כאן יחד.</p>') +
+      }).join('')) : '';
+    }).join('');
+    return '<div class="pane" data-pane="exams"' + (paneHidden(subject, list, 'exams') ? ' hidden' : '') + '><div class="rows">' +
+      (rows || '<p class="pane-empty">עוד לא סומנו מבחנים. בעמוד של כל שאלה כותבים בשדה "מבחן" את המועד, למשל: קיץ 2026, וכל השאלות של אותו מבחן יופיעו כאן יחד.</p>') +
       '</div></div>';
   }
   function switchView(e) {
@@ -342,6 +349,15 @@
     return null;
   }
 
+  // by its title; by its place only when the link has no title, or the title was changed since
+  function findQuestion(t) {
+    var p = new URLSearchParams(location.search), i = parseInt(p.get('i') || '0', 10), name = p.get('q'), qs = t ? t.questions : [];
+    if (name && !(qs[i] && qs[i].title === name)) {
+      for (var k = 0; k < qs.length; k++) if (qs[k].title === name) return k;
+    }
+    return i;
+  }
+
   // ---------- topic page ----------
   function topicPage(S, T) {
     var t = findTopic(T);
@@ -351,7 +367,7 @@
       empty = $('nums-empty');
     }
     var qp = new URLSearchParams(location.search);
-    if (qp.get('e') && qp.get('s')) { examPage(S, T, qp.get('s'), qp.get('e'), art, nums, empty); return; }
+    if (qp.get('e') && qp.get('s')) { examPage(S, T, qp.get('s'), qp.get('g'), qp.get('e'), art, nums, empty); return; }
     if (!t) {
       $('t-title').textContent = 'העמוד לא נמצא';
       $('t-intro').innerHTML = '<a href="index.html">חזרה לדף הבית</a>';
@@ -388,9 +404,9 @@
     }).join('');
   }
 
-  // ---------- exam page: topic.html?s=פיזיקה&e=קיץ 2026 ----------
-  function examPage(S, T, subject, exam, art, nums, empty) {
-    var items = examQuestions(T, subject, exam);
+  // ---------- exam page: topic.html?s=פיזיקה&g=חשמל&e=קיץ 2026 ----------
+  function examPage(S, T, subject, section, exam, art, nums, empty) {
+    var items = examQuestions(T, subject, section, exam), name = section ? section + ' ' + exam : exam;
     art.hidden = true; art.innerHTML = '';
     if (!items.length) {
       $('t-title').textContent = 'העמוד לא נמצא';
@@ -399,17 +415,17 @@
       nums.hidden = true;
       return;
     }
-    document.title = 'בגרות ב' + subject + ', ' + exam + ' | ' + (S.teacherName || '');
-    $('crumb').textContent = subject + ' · לפי מבחנים';
-    $('t-title').textContent = exam;
-    $('t-intro').textContent = 'השאלות מהבגרות ב' + subject + ', ' + exam + '.';
+    document.title = 'בגרות ב' + subject + ', ' + name + ' | ' + (S.teacherName || '');
+    $('crumb').textContent = [subject, section, 'לפי מבחנים'].filter(Boolean).join(' · ');
+    $('t-title').textContent = name;
+    $('t-intro').textContent = 'השאלות מהבגרות ב' + subject + ', ' + name + '.';
     $('t-intro').hidden = false;
     $('list-title').textContent = 'השאלות במבחן';
     nums.hidden = false; empty.hidden = true;
     nums.innerHTML = items.map(function (x, k) {
       var ok = hasContent(x.q);
       var inner = '<span class="n">' + two(k + 1) + '</span><span class="t">' + esc(x.q.title) +
-        ' <small class="topic-of">· ' + esc(x.t.title) + '</small></span><span class="go">' + (ok ? 'לשאלה ←' : 'בקרוב') + '</span>';
+        (x.t.title === section ? '' : ' <small class="topic-of">· ' + esc(x.t.title) + '</small>') + '</span><span class="go">' + (ok ? 'לשאלה ←' : 'בקרוב') + '</span>';
       return ok ? '<a class="num-row" href="' + qLink(x.t, x.i, exam) + '">' + inner + '</a>'
                 : '<div class="num-row soon">' + inner + '</div>';
     }).join('');
@@ -418,7 +434,7 @@
   // ---------- question page ----------
   function questionPage(S, T) {
     var t = findTopic(T);
-    var idx = parseInt(new URLSearchParams(location.search).get('i') || '0', 10);
+    var idx = findQuestion(t);
     var q = t && t.questions[idx];
     if (!q) {
       $('q-title').textContent = 'השאלה לא נמצאה';
@@ -429,9 +445,11 @@
     // opened from an exam page? then "back", previous and next follow that exam
     var exam = new URLSearchParams(location.search).get('e');
     if (exam && clean(q.exam) !== exam) exam = null;
+    var section = sectionOf(t), all = exam ? examLink(t.subject, section, exam) : topicLink(t);
     var back = $('crumb-topic');
-    back.textContent = exam || t.title; back.href = exam ? examLink(t.subject, exam) : topicLink(t);
-    $('q-eyebrow').textContent = (exam ? [t.subject, exam, t.title] : [t.subject, t.title, 'שאלה ' + two(idx + 1)]).filter(Boolean).join(' · ');
+    back.textContent = exam ? section + ' ' + exam : t.title; back.href = all;
+    $('q-eyebrow').textContent = (exam ? [t.subject, section + ' ' + exam, t.title === section ? '' : t.title]
+                                       : [t.subject, t.title, 'שאלה ' + two(idx + 1)]).filter(Boolean).join(' · ');
     $('q-title').textContent = q.title;
 
     var html = '';
@@ -467,25 +485,18 @@
     if (clean(q.tip)) html += '<div class="tip"><b>טיפ מהמורה</b>' + esc(q.tip) + '</div>';
     $('q-body').innerHTML = html || '<p>התוכן של השאלה הזו יעלה בקרוב.</p>';
 
-    if (exam) {
-      var items = examQuestions(T, t.subject, exam).filter(function (x) { return hasContent(x.q); });
-      var pos = -1;
-      items.forEach(function (x, k) { if (x.t === t && x.i === idx) pos = k; });
-      var pv = items[pos - 1], nx = pos > -1 ? items[pos + 1] : null;
-      $('q-nav').innerHTML =
-        (pv ? '<a class="btn btn-line" href="' + qLink(pv.t, pv.i, exam) + '">→ לשאלה הקודמת</a>' : '<span></span>') +
-        (nx ? '<a class="btn btn-blue" href="' + qLink(nx.t, nx.i, exam) + '">לשאלה הבאה ←</a>'
-            : '<a class="btn btn-blue" href="' + examLink(t.subject, exam) + '">לכל השאלות ב' + esc(exam) + ' ←</a>');
-      return;
+    // previous and next (in the exam, or in the topic), with "all the questions" between them
+    var list = (exam ? examQuestions(T, t.subject, section, exam) : t.questions.map(function (x, i) { return { t: t, q: x, i: i }; }));
+    var pos = -1;
+    list.forEach(function (x, k) { if (x.t === t && x.i === idx) pos = k; });
+    function step(d) {   // the nearest question that has content
+      for (var k = pos + d; k >= 0 && k < list.length; k += d) if (hasContent(list[k].q)) return qLink(list[k].t, list[k].i, exam);
+      return '';
     }
-    function find(step) {
-      for (var j = idx + step; j >= 0 && j < t.questions.length; j += step) if (hasContent(t.questions[j])) return j;
-      return -1;
-    }
-    var prev = find(-1), next = find(1);
+    var prev = step(-1), next = step(1);
     $('q-nav').innerHTML =
-      (prev > -1 ? '<a class="btn btn-line" href="' + qLink(t, prev) + '">→ לשאלה הקודמת</a>' : '<span></span>') +
-      (next > -1 ? '<a class="btn btn-blue" href="' + qLink(t, next) + '">לשאלה הבאה ←</a>'
-                 : '<a class="btn btn-blue" href="' + topicLink(t) + '">לכל השאלות ב' + esc(t.title) + ' ←</a>');
+      (prev ? '<a class="btn btn-line" href="' + prev + '"><span>→ <span class="wide">לשאלה </span>הקודמת</span></a>' : '<span></span>') +
+      '<a class="btn btn-line" href="' + all + '">לכל השאלות</a>' +
+      (next ? '<a class="btn btn-blue" href="' + next + '"><span><span class="wide">לשאלה </span>הבאה ←</span></a>' : '<span></span>');
   }
 })();

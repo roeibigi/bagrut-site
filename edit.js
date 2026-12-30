@@ -14,7 +14,7 @@
     teacherName: 'שם המורה', teacherRole: 'תיאור קצר (למשל: מורה פרטי למתמטיקה ופיזיקה)', brandTagline: 'שורה מתחת לשם',
     'home.heroEyebrow': 'שורה קטנה מעל הכותרת', 'home.heroTitle': 'כותרת', 'home.heroHighlight': 'מילים מודגשות',
     'home.heroTitleEnd': 'סוף הכותרת', 'home.heroText': 'טקסט מתחת לכותרת', 'home.stepsEyebrow': 'שורה קטנה',
-    'home.stepsTitle': 'כותרת', 'home.subjectsTitle': 'כותרת', 'home.recentTitle': 'כותרת', 'home.contactTitle': 'כותרת',
+    'home.stepsTitle': 'כותרת', 'home.subjectsTitle': 'כותרת', 'home.contactTitle': 'כותרת',
     'home.contactText': 'טקסט', 'pages.topicCall': 'משפט הנחיה לתלמידים', 'pages.questionLead': 'משפט הנחיה לתלמידים',
     'pages.howTitle': 'כותרת', 'pages.talkTitle': 'כותרת', 't.title': 'שם הנושא', 't.intro': 'טקסט פתיחה לנושא (לא חובה)',
     'q.title': 'כותרת השאלה'
@@ -274,7 +274,7 @@
   function ctx() {
     if (!CUR) {
       var t = h.findTopic(T);
-      var i = parseInt(new URLSearchParams(location.search).get('i') || '0', 10);
+      var i = h.findQuestion(t);
       CUR = { t: t, q: t && t.questions[i], i: i };
     }
     return CUR;
@@ -321,9 +321,10 @@
     if (path === 't.title') {
       var t = r.obj;
       history.replaceState(null, '', h.topicLink(t));
-      var cr = $('crumb'); if (cr) cr.textContent = [t.subject, t.title].filter(Boolean).join(' · ');
+      var cr = $('crumb'); if (cr) cr.textContent = [t.subject, h.clean(t.group), t.title].filter(Boolean).join(' · ');
       var lt = $('list-title'); if (lt) lt.textContent = 'שאלות בגרות ב' + t.title;
     }
+    if (path === 'q.title') history.replaceState(null, '', h.qLink(ctx().t, ctx().i, new URLSearchParams(location.search).get('e')));
     changed();
   }
   document.addEventListener('input', onInput, true);
@@ -395,6 +396,9 @@
   }
   function note(html, cls) { var d = document.createElement('div'); d.className = 'ed-x ed-note ' + (cls || ''); d.innerHTML = html; return d; }
 
+  document.addEventListener('click', function (e) {   // a group that was renamed in one view shows its new name in the other
+    if (S && e.target.closest && e.target.closest('.view-tabs button')) rerender();
+  });
   function decorateHome() {
     var steps = S.home && S.home.steps;
     if (Array.isArray(steps)) {
@@ -407,7 +411,7 @@
       var name = card.getAttribute('data-subject'), i = +card.getAttribute('data-index');
       var rows = card.querySelector('.rows');
       if (!rows.children.length) rows.appendChild(note('עוד אין נושאים במקצוע הזה'));
-      card.querySelectorAll('.group').forEach(function (g) {
+      card.querySelectorAll('[data-pane="topics"] .group').forEach(function (g) {
         var nm = g.querySelector('.g-name'), gname = g.getAttribute('data-group');
         nm.setAttribute('contenteditable', 'true'); nm.setAttribute('data-ed', 'group'); nm.setAttribute('data-old', gname);
         nm.setAttribute('data-ph', 'שם הקבוצה'); nm.setAttribute('spellcheck', 'false'); nm.classList.add('ed-line');
@@ -436,7 +440,6 @@
       S.subjects = S.subjects || [];
       S.subjects.push({ name: n, level: '', icon: '' }); changed(); rerender();
     }));
-    $('recent').insertAdjacentElement('beforebegin', note('הרשימה הזו מתעדכנת לבד: מופיעות בה השאלות האחרונות שיש להן סרטון, מצגת או תמונה.'));
   }
   function newTopic(subject, group) {
     var n = h.clean(prompt('שם הנושא החדש (למשל: מכניקה, שאלון 582):') || '');
@@ -456,7 +459,7 @@
       var p = panel('הגדרות הנושא',
         row('מקצוע', '<select id="ed-subject"></select>') +
         row('קבוצה', '<input id="ed-group" list="ed-groups" placeholder="לא חובה. למשל: חשמל"><datalist id="ed-groups"></datalist>' +
-          '<div class="ed-hint">נושאים עם אותה קבוצה מופיעים בדף הבית יחד, בשורה אחת שנפתחת בלחיצה. ריק = שורה נפרדת.</div>') +
+          '<div class="ed-hint">נושאים עם אותה קבוצה מופיעים בדף הבית יחד, בשורה אחת שנפתחת בלחיצה, גם ב"לפי נושאים" וגם ב"לפי מבחנים". ריק = שורה נפרדת.</div>') +
         row('רמה', '<input id="ed-level" placeholder="למשל: 5 יח״ל">') +
         row('תמונה בראש העמוד', '<div class="ed-inline"><button type="button" class="ed-b ed-b-line" id="ed-topic-img">העלאת תמונה</button>' +
           '<button type="button" class="ed-b ed-b-ghost" id="ed-topic-img-x">הסרת התמונה</button></div>') +
@@ -495,7 +498,7 @@
       var q = c.q;
       var p2 = panel('מה יש בשאלה',
         row('מבחן', '<input id="ed-exam" list="ed-exams" placeholder="לא חובה. למשל: קיץ 2026"><datalist id="ed-exams"></datalist>' +
-          '<div class="ed-hint">שאלות עם אותו מבחן מופיעות יחד בדף הבית, בכפתור "לפי מבחנים". כותבים בדיוק אותו דבר בכל השאלות של אותו מבחן.</div>') +
+          '<div class="ed-hint">שאלות עם אותו מבחן מופיעות יחד בדף הבית, בכפתור "לפי מבחנים", בתוך הקבוצה של הנושא (למשל חשמל או מכניקה). כותבים בדיוק אותו דבר בכל השאלות של אותו מבחן.</div>') +
         row('קישור לסרטון', '<input id="ed-video" dir="ltr" placeholder="מדביקים כאן קישור מגוגל דרייב או מיוטיוב">' +
           '<div class="ed-hint">בדרייב: קליק ימני על הסרטון ← שיתוף ← "כל מי שיש לו את הקישור" ← העתקת קישור</div><div class="ed-check" id="ed-video-ok"></div>') +
         row('קישור למצגת', '<input id="ed-slides" dir="ltr" placeholder="קישור למצגת Google Slides (לא חובה)">' +
@@ -563,7 +566,8 @@
     nums.hidden = false;
     nums.innerHTML = qs.map(function (q, i) {
       var ok = h.hasContent(q);
-      return '<div class="num-row ed-qrow"><span class="n">' + h.two(i + 1) + '</span>' +
+      return '<div class="num-row ed-qrow"><select class="n ed-pos" data-i="' + i + '" aria-label="המקום של השאלה ברשימה" title="לאיזה מקום להעביר את השאלה">' +
+          qs.map(function (x, k) { return '<option value="' + k + '"' + (k === i ? ' selected' : '') + '>' + h.two(k + 1) + '</option>'; }).join('') + '</select>' +
         '<span class="t ed-line" data-ed="t.questions.' + i + '.title" contenteditable="true" spellcheck="false" data-ph="כותרת השאלה">' + h.esc(q.title) + '</span>' +
         '<span class="ed-x ed-state ' + (ok ? 'ok' : '') + '">' + (ok ? 'מוכנה' : 'עוד אין תוכן – התלמידים יראו "בקרוב"') + (h.clean(q.exam) ? ' · ' + h.esc(h.clean(q.exam)) : '') + '</span>' +
         '<span class="ed-x ed-tools">' +
@@ -573,13 +577,23 @@
           '<button type="button" class="ed-mini" data-act="del" data-i="' + i + '" title="למחוק">✕</button>' +
         '</span></div>';
     }).join('');
+    if (qs.length > 1) nums.insertAdjacentElement('beforebegin', note('לשינוי הסדר: לוחצים על המספר ובוחרים לאיזה מקום להעביר את השאלה, או מזיזים צעד אחד עם ▲▼. הקישורים, המבחן והטיפ עוברים יחד עם השאלה.'));
+    function move(from, to) {
+      qs.splice(to, 0, qs.splice(from, 1)[0]);
+      changed(); rerender();
+      nums.children[to].classList.add('ed-moved');   // a short highlight, so it is clear where the question went
+    }
+    nums.onchange = function (e) {
+      var sel = e.target.closest('.ed-pos');
+      if (sel) move(+sel.getAttribute('data-i'), +sel.value);
+    };
     nums.onclick = function (e) {
       var b = e.target.closest('button[data-act]'); if (!b) return;
       var i = +b.getAttribute('data-i'), act = b.getAttribute('data-act');
-      if (act === 'del') { if (!confirm('למחוק את השאלה "' + qs[i].title + '"?')) return; qs.splice(i, 1); }
-      if (act === 'up' && i > 0) qs.splice(i - 1, 0, qs.splice(i, 1)[0]);
-      if (act === 'down' && i < qs.length - 1) qs.splice(i + 1, 0, qs.splice(i, 1)[0]);
-      changed(); rerender();
+      if (act === 'up') return move(i, i - 1);
+      if (act === 'down') return move(i, i + 1);
+      if (!confirm('למחוק את השאלה "' + qs[i].title + '"?')) return;
+      qs.splice(i, 1); changed(); rerender();
     };
     nums.insertAdjacentElement('afterend', addBtn('+ הוספת שאלה', function () {
       var t = ctx().t;
