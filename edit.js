@@ -10,7 +10,7 @@
   var DRAFT_KEY = 'bagrut-draft';
   var FILES = { settings: 'content/settings.json', topics: 'content/topics.json' };
   var ARTS = [['none', 'בלי ציור'], ['charges', 'מטענים ושדה חשמלי'], ['circuit', 'מעגל חשמלי'], ['motion', 'כוחות ותנועה'],
-    ['circle', 'תנועה במעגל אופקי'], ['energy', 'עבודה ואנרגיה'], ['curve', 'גרף פונקציה']];
+    ['circle', 'תנועה במעגל אופקי'], ['energy', 'עבודה ואנרגיה'], ['projectile', 'זריקה אופקית'], ['curve', 'גרף פונקציה']];
   var PH = {   // what an empty text shows while editing
     teacherName: 'שם המורה', teacherRole: 'תיאור קצר (למשל: מורה פרטי למתמטיקה ופיזיקה)', brandTagline: 'שורה מתחת לשם',
     'home.heroEyebrow': 'שורה קטנה מעל הכותרת', 'home.heroTitle': 'כותרת', 'home.heroHighlight': 'מילים מודגשות',
@@ -315,6 +315,12 @@
     if (!r.obj) return;
     var old = h.pick(r.obj, r.key);
     if (typeof old === 'object' && old) old = old.text;
+    if (path === 't.title') {   // a drawing and a description that came by the old name stay when the name changes
+      var d = h.byName(r.obj);
+      if (d.art && !r.obj.art) r.obj.art = d.art;
+      if (d.intro && !r.obj.intro) r.obj.intro = d.intro;
+    }
+    if (path === 't.intro' && !val && h.byName(r.obj).intro) val = ' ';   // he erased the description: it doesn't come back by the name
     setPath(r.obj, r.key, val);
     // the same text appears in other places too (e.g. the teacher's name)
     document.querySelectorAll('[data-ed="' + path + '"]').forEach(function (o) { if (o !== el) o.textContent = val; });
@@ -550,7 +556,7 @@
     var q = ctx().q; if (!q) return;
     var v = h.clean(q.video), s = h.clean(q.slides), p = h.clean(q.pdf);
     setCheck('ed-video-ok', v, h.videoEmbed(v) ? '✓ הסרטון זוהה ויופיע בדף' : '⚠ הקישור לא מוכר. צריך קישור מגוגל דרייב או מיוטיוב');
-    setCheck('ed-slides-ok', s, h.slidesEmbed(s) ? '✓ המצגת זוהתה ותופיע בדף' : '⚠ הקישור לא מוכר. תופיע רק כפתור לפתיחת המצגת');
+    setCheck('ed-slides-ok', s, h.slidesLink(s) ? '✓ המצגת זוהתה. בדף השאלה יש כפתור שפותח אותה במסך מלא' : '⚠ הקישור לא מוכר. כדאי ללחוץ על הכפתור שבדף ולבדוק שהמצגת נפתחת');
     setCheck('ed-pdf-ok', p, h.pdfEmbed(p) ? '✓ הקובץ זוהה ויופיע בדף' : '⚠ הקישור לא מוכר. צריך קישור לקובץ בגוגל דרייב');
   }
   function setCheck(id, val, msg) {

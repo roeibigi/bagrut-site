@@ -16,6 +16,13 @@
     box: '<svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 36h40" stroke="#123d5c" stroke-width="2.5"/><rect x="8" y="20" width="14" height="14" fill="#123d5c"/><path d="M24 27h16m-5-5 5 5-5 5" stroke="#123d5c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
+  // a small picture of a slide: the question on the right, the video on the left
+  var DECK = '<svg viewBox="0 0 240 135" fill="none" aria-hidden="true"><rect width="240" height="135" rx="6" fill="#fff"/>' +
+    '<path d="M86 17h68" stroke="#1b3a52" stroke-width="6" stroke-linecap="round"/>' +
+    '<path d="M126 40h94M142 52h78M134 64h86M166 76h54" stroke="#c9d6e0" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M150 88v32h66" stroke="#1b3a52" stroke-width="2.5"/><path d="M153 117c14 0 18-20 32-22s18 6 28 2" stroke="#57a2d5" stroke-width="3" stroke-linecap="round"/>' +
+    '<rect x="20" y="36" width="84" height="84" rx="4" fill="#dbe9f4"/><circle cx="62" cy="78" r="20" fill="#1d5b86"/><path d="M56 67.5v21L73 78z" fill="#fff"/></svg>';
+
   var ART = {
     charges: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
       '<path d="M20 100h50M270 100h50M48 60l30 25M48 140l30-25M292 60l-30 25M292 140l-30-25" stroke="#57a2d5" stroke-width="2" stroke-dasharray="5 5"/>' +
@@ -69,6 +76,19 @@
       '<text x="90" y="52" font-family="Rubik,Arial" font-weight="700" font-size="15" fill="#1b3a52">v<tspan dy="4" font-size="11">0</tspan><tspan dy="-4"> = 0</tspan></text>' +
       '<text x="282" y="161" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">v</text>' +
       '<text x="246" y="84" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">W = mgh = ½mv²</text></svg>',
+    projectile: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
+      '<path d="M22 54H92V178H318V206H22z" fill="#57a2d5" fill-opacity=".15"/><path d="M22 54H92V178H318" stroke="#1b3a52" stroke-width="3"/>' +
+      '<path d="M155.3 56.3Q218.7 83.8 282 166.5" stroke="#57a2d5" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+      '<path d="M46 64V169" stroke="#1b3a52" stroke-width="2.5"/><path d="M46 56l5 10H41zM46 177l5-10H41z" fill="#1b3a52"/>' +
+      '<path d="M102 192H177M197 192H272" stroke="#1b3a52" stroke-width="2.5"/><path d="M93 192l10-5v10zM281 192l-10-5v10z" fill="#1b3a52"/>' +
+      '<circle cx="155.3" cy="56.3" r="10" fill="#fff" stroke="#1b3a52" stroke-width="2" stroke-dasharray="4 4"/><circle cx="218.7" cy="97.6" r="10" fill="#fff" stroke="#1b3a52" stroke-width="2" stroke-dasharray="4 4"/>' +
+      '<path d="M92 42.5L130 42.5" stroke="#57a2d5" stroke-width="3.5"/><path d="M142 42.5L130 48.5L130 36.5z" fill="#57a2d5"/>' +
+      '<path d="M218.7 97.6L218.7 127.6" stroke="#1b3a52" stroke-width="3"/><path d="M218.7 139.6L212.7 127.6L224.7 127.6z" fill="#1b3a52"/>' +
+      '<circle cx="92" cy="42.5" r="10" fill="#57a2d5" stroke="#1b3a52" stroke-width="3"/><circle cx="282" cy="166.5" r="10" fill="#57a2d5" stroke="#1b3a52" stroke-width="3"/>' +
+      '<text x="56" y="122" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">h</text>' +
+      '<text x="187" y="197.5" text-anchor="middle" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">x</text>' +
+      '<text x="113" y="30" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">v<tspan dy="4" font-size="11">0</tspan></text>' +
+      '<text x="184.7" y="139.6" font-family="Rubik,Arial" font-weight="700" font-size="17" fill="#1b3a52">mg</text></svg>',
     curve: '<svg viewBox="0 0 340 220" fill="none" aria-hidden="true" style="direction:ltr">' +
       '<path d="M40 190h270M60 20v190" stroke="#1b3a52" stroke-width="2.5"/>' +
       '<path d="M66 180c40 0 50-130 100-130s60 110 130 110" stroke="#57a2d5" stroke-width="4" stroke-linecap="round"/>' +
@@ -79,13 +99,19 @@
       '<text x="178" y="40" font-family="Rubik,Arial" font-weight="700" font-size="16" fill="#1b3a52">f′(x)=0</text></svg>'
   };
 
-  // a topic without an image and without a chosen drawing gets one by its name ("none" = the teacher chose to have no drawing)
-  var ART_BY_NAME = [[/מעגל(ית)? אופקי/, 'circle'], [/עבודה ואנרגיה/, 'energy']];
-  function artOf(t) {
-    if (t.art) return t.art;
-    var m = ART_BY_NAME.filter(function (x) { return x[0].test(t.title); })[0];
-    return m ? m[1] : '';
-  }
+  // these topics get a drawing and a description by their name, until the teacher writes or chooses his own.
+  // Removed by him: art 'none', intro ' ' (a space).
+  var BY_NAME = [
+    { name: /מעגל(ית)? אופקי/, art: 'circle',
+      intro: 'כאן ריכזתי שאלות בגרות בתנועה במעגל אופקי: תרשימי כוחות, מתיחות בחוט, חיכוך, כוח צנטריפטלי ותדירות הסיבוב, כדי שתוכלו לתרגל בצורה ממוקדת לפני המבחן.' },
+    { name: /עבודה ואנרגיה/, art: 'energy',
+      intro: 'כאן ריכזתי שאלות בגרות בעבודה ואנרגיה: עבודה של כוח, עבודת החיכוך, אנרגיה קינטית, אנרגיה פוטנציאלית ושימור אנרגיה, כדי שתוכלו לתרגל בצורה ממוקדת לפני המבחן.' },
+    { name: /זריקה אופקית/, art: 'projectile',
+      intro: 'שאלות בגרות בזריקה אופקית: תנועה בציר האופקי ובציר האנכי, זמן הנפילה, המרחק האופקי וגודל המהירות וכיוונה, לתרגול ממוקד לפני המבחן.' }
+  ];
+  function byName(t) { return BY_NAME.filter(function (x) { return x.name.test(t.title); })[0] || {}; }
+  function artOf(t) { return t.art || byName(t).art || ''; }
+  function introOf(t) { return clean(t.intro) || (t.intro ? '' : byName(t).intro || ''); }
 
   // ---------- helpers ----------
   function esc(s) {
@@ -113,6 +139,10 @@
   function sectionOf(t) { return clean(t.group) || t.title; }
   function examLink(subject, section, exam) {
     return 'topic.html?s=' + encodeURIComponent(subject) + '&g=' + encodeURIComponent(section) + '&e=' + encodeURIComponent(exam);
+  }
+  // the home page, opened at the list the visitor came from ("לכל הנושאים", "לכל השנים")
+  function homeLink(subject, view, group) {
+    return 'index.html?s=' + encodeURIComponent(subject) + '&v=' + view + (group ? '&g=' + encodeURIComponent(group) : '') + '#subjects-sec';
   }
   function yearOf(name) { var m = String(name).match(/\d{4}/); return m ? +m[0] : 0; }
   function examsOf(topics) {   // [{name, n}] newest year first
@@ -162,13 +192,14 @@
     if (/\.(mp4|webm|mov)(\?|$)/i.test(u)) return { kind: 'video', src: media(u) };
     return null;
   }
-  function slidesEmbed(u) {
-    u = clean(u);
-    var m = u.match(/\/presentation\/d\/e\/([\w-]+)/);
-    if (m) return 'https://docs.google.com/presentation/d/e/' + m[1] + '/embed?start=false&loop=false';
-    m = u.match(/\/presentation\/d\/([\w-]+)/);
-    if (m) return 'https://docs.google.com/presentation/d/' + m[1] + '/embed?start=false&loop=false';
-    return '';
+  // a presentation opens in a window of its own: inside the page it was slow and jumpy.
+  // On a touch screen the "embed" address is used, because only there Google always shows the arrows between the slides.
+  function slidesLink(u) {
+    var m = clean(u).match(/\/presentation\/d\/(e\/)?([\w-]+)/);
+    if (!m) return '';
+    var arrows = !m[1] || (window.matchMedia && matchMedia('(hover: none)').matches);
+    return 'https://docs.google.com/presentation/d/' + (m[1] || '') + m[2] +
+      (arrows ? '/embed?start=false&loop=false' : '/pub?start=false&loop=false&delayms=3000');
   }
   function pdfEmbed(u) {
     u = clean(u);
@@ -215,8 +246,8 @@
     setEditing: function (v) { editing = !!v; },
     localMedia: LOCAL_MEDIA,
     h: { esc: esc, clean: clean, pick: pick, two: two, hasContent: hasContent, topicLink: topicLink, qLink: qLink,
-         media: media, img: img, videoEmbed: videoEmbed, slidesEmbed: slidesEmbed, pdfEmbed: pdfEmbed, findTopic: findTopic, findQuestion: findQuestion,
-         ART: ART, artOf: artOf, ICONS: ICONS, REPO: REPO, BRANCH: BRANCH, EDITOR_KEY: EDITOR_KEY }
+         media: media, img: img, videoEmbed: videoEmbed, slidesLink: slidesLink, pdfEmbed: pdfEmbed, findTopic: findTopic, findQuestion: findQuestion,
+         ART: ART, artOf: artOf, byName: byName, ICONS: ICONS, REPO: REPO, BRANCH: BRANCH, EDITOR_KEY: EDITOR_KEY }
   };
 
   // only the teacher (after logging in at /edit/) loads the editor; students never do
@@ -307,6 +338,22 @@
             (n ? ' · ' + n + (n === 1 ? ' שאלה' : ' שאלות') : ''), it.topics.map(topicRow).join(''));
         }).join('') + '</div></div>' + examPane(s.name, list) + '</div>';
     }).join('');
+    openFromLink();
+  }
+  function openFromLink() {   // see homeLink
+    var p = new URLSearchParams(location.search);
+    if (!p.get('s')) return;
+    history.replaceState(null, '', location.pathname + '#subjects-sec');   // only once: a refresh or a redraw doesn't jump back here
+    function find(root, sel, attr, name) {
+      return Array.prototype.filter.call(root.querySelectorAll(sel), function (x) { return x.getAttribute(attr) === name; })[0];
+    }
+    var card = find($('subjects'), '.subj', 'data-subject', p.get('s'));
+    if (!card) return;
+    var pane = find(card, '.pane', 'data-pane', p.get('v')) || card.querySelector('.pane');
+    showView(card, pane.getAttribute('data-pane'));
+    var g = find(pane, '.group', 'data-group', p.get('g'));
+    if (g) openGroup(g, true);
+    setTimeout(function () { card.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 0);   // after the editor has added its buttons
   }
   // a row that opens on click to show the rows inside it (always open while editing)
   function openRow(subject, name, count, inner) {
@@ -342,9 +389,10 @@
   }
   function switchView(e) {
     var b = e.target.closest && e.target.closest('.view-tabs button[data-view]');
-    if (!b) return;
-    var card = b.closest('.subj'), v = b.getAttribute('data-view');
-    card.querySelectorAll('.view-tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (b) showView(b.closest('.subj'), b.getAttribute('data-view'));
+  }
+  function showView(card, v) {
+    card.querySelectorAll('.view-tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-view') === v); });
     card.querySelectorAll('.pane').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== v; });
     try { sessionStorage.setItem('bagrut-view:' + card.getAttribute('data-subject'), v); } catch (x) {}
   }
@@ -371,9 +419,11 @@
     if (!row || editing) return;
     if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
-    var g = row.parentNode, open = !g.classList.contains('open');
+    openGroup(row.parentNode, !row.parentNode.classList.contains('open'));
+  }
+  function openGroup(g, open) {
     g.classList.toggle('open', open);
-    row.setAttribute('aria-expanded', open);
+    g.querySelector('.group-row').setAttribute('aria-expanded', open);
   }
   document.addEventListener('click', toggleGroup);
   document.addEventListener('keydown', toggleGroup);
@@ -414,8 +464,8 @@
     document.title = t.title + ': שאלות בגרות ב' + (t.subject || '') + ' ' + (t.level || '') + ' | ' + (S.teacherName || '');
     $('crumb').textContent = [t.subject, clean(t.group), t.title].filter(Boolean).join(' · ');
     $('t-title').textContent = t.title;
-    $('t-intro').textContent = t.intro || '';
-    $('t-intro').hidden = !clean(t.intro) && !editing;
+    $('t-intro').textContent = introOf(t);
+    $('t-intro').hidden = !introOf(t) && !editing;
     art.classList.remove('photo');
     art.hidden = false;
     if (clean(t.image)) {
@@ -428,6 +478,7 @@
       art.hidden = !editing;
     }
     $('list-title').textContent = 'שאלות בגרות ב' + t.title;
+    backButton('לכל הנושאים', homeLink(t.subject, 'topics', clean(t.group)));
     nums.hidden = !t.questions.length;
     empty.hidden = !!t.questions.length;
     nums.innerHTML = t.questions.map(function (q, i) {
@@ -437,6 +488,11 @@
       return ok ? '<a class="num-row" href="' + qLink(t, i) + '">' + inner + '</a>'
                 : '<div class="num-row soon">' + inner + '</div>';
     }).join('');
+  }
+
+  function backButton(label, href) {
+    var b = $('back-all');
+    b.textContent = '→ ' + label; b.href = href; b.hidden = false;
   }
 
   // ---------- exam page: topic.html?s=פיזיקה&g=חשמל&e=קיץ 2026 ----------
@@ -456,6 +512,7 @@
     $('t-intro').textContent = 'השאלות מהבגרות ב' + subject + ', ' + name + '.';
     $('t-intro').hidden = false;
     $('list-title').textContent = 'השאלות במבחן';
+    backButton('לכל השנים', homeLink(subject, 'exams', section));
     nums.hidden = false; empty.hidden = true;
     nums.innerHTML = items.map(function (x, k) {
       var ok = hasContent(x.q);
@@ -494,13 +551,12 @@
         imgs.map(function (src, k) { return img(src, q.title + ' – עמוד ' + (k + 1), ' loading="lazy"'); }).join('') +
         '</div></div>';
     }
-    var sl = slidesEmbed(q.slides);
+    var sl = slidesLink(q.slides) || clean(q.slides);
     if (sl) {
-      html += '<div class="panel"><span class="label">מצגת</span><div class="frame s">' +
-        '<iframe src="' + esc(sl) + '" title="מצגת: ' + esc(q.title) + '" allowfullscreen loading="lazy"></iframe></div>' +
-        '<a class="open-new" href="' + esc(clean(q.slides)) + '" target="_blank" rel="noopener">לפתוח את המצגת במסך מלא ←</a></div>';
-    } else if (clean(q.slides)) {
-      html += '<div class="panel"><a class="btn btn-line" href="' + esc(clean(q.slides)) + '" target="_blank" rel="noopener">לפתיחת המצגת ←</a></div>';
+      html += '<a class="deck" href="' + esc(sl) + '" target="_blank" rel="noopener">' + DECK +
+        '<span class="deck-text"><b>המצגת של השאלה</b><span>נפתחת במסך מלא, בחלון חדש. כשמסיימים סוגרים אותו וחוזרים לכאן.</span>' +
+        '<span class="deck-turn">בטלפון כדאי לסובב את המסך לרוחב.</span></span>' +
+        '<span class="btn btn-line">לפתיחת המצגת ←</span></a>';
     }
     var v = videoEmbed(q.video);
     if (v) {
