@@ -142,7 +142,7 @@
   }
   // the home page, opened at the list the visitor came from ("לכל הנושאים", "לכל השנים")
   function homeLink(subject, view, group) {
-    return 'index.html?s=' + encodeURIComponent(subject) + '&v=' + view + (group ? '&g=' + encodeURIComponent(group) : '') + '#subjects-sec';
+    return 'index.html?s=' + encodeURIComponent(subject) + '&v=' + view + (group ? '&g=' + encodeURIComponent(group) : '');
   }
   function yearOf(name) { var m = String(name).match(/\d{4}/); return m ? +m[0] : 0; }
   function examsOf(topics) {   // [{name, n}] newest year first
@@ -338,22 +338,32 @@
             (n ? ' · ' + n + (n === 1 ? ' שאלה' : ' שאלות') : ''), it.topics.map(topicRow).join(''));
         }).join('') + '</div></div>' + examPane(s.name, list) + '</div>';
     }).join('');
-    openFromLink();
+    arrive();
   }
-  function openFromLink() {   // see homeLink
-    var p = new URLSearchParams(location.search);
-    if (!p.get('s')) return;
-    history.replaceState(null, '', location.pathname + '#subjects-sec');   // only once: a refresh or a redraw doesn't jump back here
+  // arriving from another page: at the list the visitor came from (see homeLink), or at "נושאים" (#subjects-sec).
+  // The texts and the lists are drawn only now, after the browser has already scrolled, so it has to go there again.
+  var arrived = false;
+  function arrive() {
+    if (arrived) return;
+    arrived = true;
+    var p = new URLSearchParams(location.search), to = p.get('s') ? openList(p) : $(location.hash.slice(1));
+    if (!to) return;
+    history.replaceState(null, '', location.pathname);   // a refresh doesn't jump back here
+    function go() { to.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+    setTimeout(go, 0);     // after the editor has added its buttons
+    setTimeout(go, 120);   // once more, in case the browser was still in the middle of its own smooth scrolling
+  }
+  function openList(p) {
     function find(root, sel, attr, name) {
       return Array.prototype.filter.call(root.querySelectorAll(sel), function (x) { return x.getAttribute(attr) === name; })[0];
     }
     var card = find($('subjects'), '.subj', 'data-subject', p.get('s'));
-    if (!card) return;
+    if (!card) return null;
     var pane = find(card, '.pane', 'data-pane', p.get('v')) || card.querySelector('.pane');
     showView(card, pane.getAttribute('data-pane'));
     var g = find(pane, '.group', 'data-group', p.get('g'));
     if (g) openGroup(g, true);
-    setTimeout(function () { card.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 0);   // after the editor has added its buttons
+    return card;
   }
   // a row that opens on click to show the rows inside it (always open while editing)
   function openRow(subject, name, count, inner) {

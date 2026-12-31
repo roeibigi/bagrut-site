@@ -223,4 +223,4 @@ footer.foot { padding: 28px 0 84px; text-align: center; color: #666; font-size: 
 .view-tabs button[aria-pressed="true"] { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(27,58,82,.18); }
 .view-tabs button:focus-visible { outline: 2px solid var(--sky); outline-offset: 1px; }
 .pane-empty { margin: 0; padding: 14px 16px; border: 2px dashed var(--line-2); border-radius: 6px; font-size: 15px; color: var(--text); }
-.num-row .topic-of { font-weight: 400; font-size: 14px; color: var(--text); }
+.num-row .topic-of { display: inline-block; font-weight: 400; font-size: 14px; color: var(--text); }
