@@ -118,11 +118,13 @@ h2.big { font-size: clamp(28px, 4vw, 38px); }
 .t-list { padding: 72px 0; }
 .t-list h2 { font-size: clamp(30px, 4vw, 42px); color: var(--navy); max-width: 520px; }
 .list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; }
+.list-note { margin: 12px 0 0; color: var(--text); }
 .nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: 2px solid var(--navy); margin-top: 28px; }
 .num-row { display: flex; align-items: center; gap: 24px; padding: 24px 20px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); min-height: 86px; }
 a.num-row:hover { background: var(--ground); }
 .num-row .n { font-weight: 700; font-size: 40px; color: var(--sky); line-height: 1; min-width: 56px; }
 .num-row .t { flex: 1; font-weight: 700; font-size: 18px; line-height: 1.4; }
+.num-row .about { display: block; font-weight: 400; font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
 .num-row .go { color: var(--blue-2); font-weight: 700; font-size: 16px; white-space: nowrap; }
 .num-row.soon .t { color: #666; font-weight: 500; }
 .num-row.soon .n { color: var(--line-2); }

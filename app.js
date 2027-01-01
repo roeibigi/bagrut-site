@@ -128,6 +128,10 @@
   function hasContent(q) {
     return !!(clean(q.video) || clean(q.slides) || clean(q.pdf) || (q.images && q.images.length));
   }
+  // a presentation and nothing else: in the lists, a click on the question opens the presentation itself
+  function deckOnly(q) {
+    return !!clean(q.slides) && !clean(q.video) && !clean(q.pdf) && !(q.images && q.images.length);
+  }
   function topicLink(t) { return 'topic.html?t=' + encodeURIComponent(t.title); }
   // the title is part of the link, so a link that was already sent keeps opening the same question after the order changes
   function qLink(t, i, exam) {
@@ -201,6 +205,7 @@
     return 'https://docs.google.com/presentation/d/' + (m[1] || '') + m[2] +
       (arrows ? '/embed?start=false&loop=false' : '/pub?start=false&loop=false&delayms=3000');
   }
+  function deckLink(q) { return slidesLink(q.slides) || clean(q.slides); }   // a link we don't know is used as it is
   function pdfEmbed(u) {
     u = clean(u);
     var id = driveId(u);
@@ -245,7 +250,7 @@
     boot: boot, render: render, defaultLoad: defaultLoad,
     setEditing: function (v) { editing = !!v; },
     localMedia: LOCAL_MEDIA,
-    h: { esc: esc, clean: clean, pick: pick, two: two, hasContent: hasContent, topicLink: topicLink, qLink: qLink,
+    h: { esc: esc, clean: clean, pick: pick, two: two, hasContent: hasContent, deckOnly: deckOnly, topicLink: topicLink, qLink: qLink,
          media: media, img: img, videoEmbed: videoEmbed, slidesLink: slidesLink, pdfEmbed: pdfEmbed, findTopic: findTopic, findQuestion: findQuestion,
          ART: ART, artOf: artOf, byName: byName, ICONS: ICONS, REPO: REPO, BRANCH: BRANCH, EDITOR_KEY: EDITOR_KEY }
   };
@@ -491,13 +496,20 @@
     backButton('לכל הנושאים', homeLink(t.subject, 'topics', clean(t.group)));
     nums.hidden = !t.questions.length;
     empty.hidden = !!t.questions.length;
-    nums.innerHTML = t.questions.map(function (q, i) {
-      var ok = hasContent(q);
-      var inner = '<span class="n">' + two(i + 1) + '</span><span class="t">' + esc(q.title) + '</span>' +
-        '<span class="go">' + (ok ? 'לשאלה ←' : 'בקרוב') + '</span>';
-      return ok ? '<a class="num-row" href="' + qLink(t, i) + '">' + inner + '</a>'
-                : '<div class="num-row soon">' + inner + '</div>';
-    }).join('');
+    $('list-note').hidden = editing || !t.questions.some(deckOnly);
+    nums.innerHTML = t.questions.map(function (q, i) { return questionRow(t, i, i); }).join('');
+  }
+
+  // A question in a list. Under its title: the teacher's tip ("שאלה בנושא שדה חשמלי"), because most questions skip the question page.
+  // While editing, a click always leads to the question page, where the question is edited.
+  function questionRow(t, i, k, exam, topicName) {
+    var q = t.questions[i], ok = hasContent(q), deck = !editing && deckOnly(q);
+    var inner = '<span class="n">' + two(k + 1) + '</span><span class="t">' + esc(q.title) +
+      (topicName ? ' <small class="topic-of">· ' + esc(topicName) + '</small>' : '') +
+      (ok && clean(q.tip) ? '<small class="about">' + esc(clean(q.tip)) + '</small>' : '') + '</span>' +
+      '<span class="go">' + (!ok ? 'בקרוב' : deck ? 'למצגת ←' : 'לשאלה ←') + '</span>';
+    if (!ok) return '<div class="num-row soon">' + inner + '</div>';
+    return '<a class="num-row" href="' + (deck ? esc(deckLink(q)) + '" target="_blank" rel="noopener' : qLink(t, i, exam)) + '">' + inner + '</a>';
   }
 
   function backButton(label, href) {
@@ -524,13 +536,8 @@
     $('list-title').textContent = 'השאלות במבחן';
     backButton('לכל השנים', homeLink(subject, 'exams', section));
     nums.hidden = false; empty.hidden = true;
-    nums.innerHTML = items.map(function (x, k) {
-      var ok = hasContent(x.q);
-      var inner = '<span class="n">' + two(k + 1) + '</span><span class="t">' + esc(x.q.title) +
-        (x.t.title === section ? '' : ' <small class="topic-of">· ' + esc(x.t.title) + '</small>') + '</span><span class="go">' + (ok ? 'לשאלה ←' : 'בקרוב') + '</span>';
-      return ok ? '<a class="num-row" href="' + qLink(x.t, x.i, exam) + '">' + inner + '</a>'
-                : '<div class="num-row soon">' + inner + '</div>';
-    }).join('');
+    $('list-note').hidden = editing || !items.some(function (x) { return deckOnly(x.q); });
+    nums.innerHTML = items.map(function (x, k) { return questionRow(x.t, x.i, k, exam, x.t.title === section ? '' : x.t.title); }).join('');
   }
 
   // ---------- question page ----------
@@ -561,7 +568,7 @@
         imgs.map(function (src, k) { return img(src, q.title + ' – עמוד ' + (k + 1), ' loading="lazy"'); }).join('') +
         '</div></div>';
     }
-    var sl = slidesLink(q.slides) || clean(q.slides);
+    var sl = deckLink(q);
     if (sl) {
       html += '<a class="deck" href="' + esc(sl) + '" target="_blank" rel="noopener">' + DECK +
         '<span class="deck-text"><b>המצגת של השאלה</b><span>נפתחת במסך מלא, בחלון חדש. כשמסיימים סוגרים אותו וחוזרים לכאן.</span>' +

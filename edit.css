@@ -84,7 +84,8 @@ body:not(.ed-on) .ed-only { display: none !important; }
 /* the list of questions on a topic page */
 .ed-on .nums { grid-template-columns: 1fr; }
 .ed-qrow { flex-wrap: wrap; gap: 10px 18px; min-height: 0; padding: 16px 12px; }
-.ed-qrow .t { flex: 1 1 260px; }
+.ed-texts { flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px; }
+.ed-qrow .t { flex: none; }
 .ed-pos { font-family: inherit; border: 2px dashed rgba(87, 162, 213, .7); border-radius: 6px; background: #fff; padding: 4px; cursor: pointer; }
 .ed-pos:hover, .ed-pos:focus { outline: none; border: 2px solid #1d5b86; }
 .ed-pos option { font-size: 17px; color: #1d2730; }

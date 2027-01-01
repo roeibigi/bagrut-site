@@ -516,7 +516,7 @@
           '<div class="ed-hint">במצגת: קובץ ← שיתוף ← פרסום באינטרנט ← פרסום ← העתקת הקישור</div><div class="ed-check" id="ed-slides-ok"></div>') +
         row('קישור לקובץ PDF', '<input id="ed-pdf" dir="ltr" placeholder="קישור ל-PDF בגוגל דרייב (לא חובה)"><div class="ed-check" id="ed-pdf-ok"></div>') +
         row('תמונות של השאלה', '<div id="ed-imgs" class="ed-imgs"></div><button type="button" class="ed-b ed-b-line" id="ed-add-img">+ הוספת תמונה</button>') +
-        row('טיפ לתלמידים', '<textarea id="ed-tip" rows="3" placeholder="לא חובה"></textarea>') +
+        row('טיפ לתלמידים', '<textarea id="ed-tip" rows="3" placeholder="לא חובה"></textarea><div class="ed-hint">מופיע גם ברשימת השאלות, מתחת לשם השאלה.</div>') +
         '<div class="ed-danger"><button type="button" class="ed-b ed-b-red" id="ed-del-q">מחיקת השאלה</button></div>');
       document.getElementById('q-body').insertAdjacentElement('beforebegin', p2);
       var timer;
@@ -556,7 +556,7 @@
     var q = ctx().q; if (!q) return;
     var v = h.clean(q.video), s = h.clean(q.slides), p = h.clean(q.pdf);
     setCheck('ed-video-ok', v, h.videoEmbed(v) ? '✓ הסרטון זוהה ויופיע בדף' : '⚠ הקישור לא מוכר. צריך קישור מגוגל דרייב או מיוטיוב');
-    setCheck('ed-slides-ok', s, h.slidesLink(s) ? '✓ המצגת זוהתה. בדף השאלה יש כפתור שפותח אותה במסך מלא' : '⚠ הקישור לא מוכר. כדאי ללחוץ על הכפתור שבדף ולבדוק שהמצגת נפתחת');
+    setCheck('ed-slides-ok', s, h.slidesLink(s) ? '✓ המצגת זוהתה ותיפתח במסך מלא' : '⚠ הקישור לא מוכר. כדאי ללחוץ על הכפתור שבדף ולבדוק שהמצגת נפתחת');
     setCheck('ed-pdf-ok', p, h.pdfEmbed(p) ? '✓ הקובץ זוהה ויופיע בדף' : '⚠ הקישור לא מוכר. צריך קישור לקובץ בגוגל דרייב');
   }
   function setCheck(id, val, msg) {
@@ -580,7 +580,8 @@
       var ok = h.hasContent(q);
       return '<div class="num-row ed-qrow"><select class="n ed-pos" data-i="' + i + '" aria-label="המקום של השאלה ברשימה" title="לאיזה מקום להעביר את השאלה">' +
           qs.map(function (x, k) { return '<option value="' + k + '"' + (k === i ? ' selected' : '') + '>' + h.two(k + 1) + '</option>'; }).join('') + '</select>' +
-        '<span class="t ed-line" data-ed="t.questions.' + i + '.title" contenteditable="true" spellcheck="false" data-ph="כותרת השאלה">' + h.esc(q.title) + '</span>' +
+        '<span class="ed-texts"><span class="t ed-line" data-ed="t.questions.' + i + '.title" contenteditable="true" spellcheck="false" data-ph="כותרת השאלה">' + h.esc(q.title) + '</span>' +
+        '<span class="about ed-line" data-ed="t.questions.' + i + '.tip" contenteditable="true" spellcheck="false" data-ph="טיפ לתלמידים (לא חובה)">' + h.esc(h.clean(q.tip)) + '</span></span>' +
         '<span class="ed-x ed-state ' + (ok ? 'ok' : '') + '">' + (ok ? 'מוכנה' : 'עוד אין תוכן – התלמידים יראו "בקרוב"') + (h.clean(q.exam) ? ' · ' + h.esc(h.clean(q.exam)) : '') + '</span>' +
         '<span class="ed-x ed-tools">' +
           '<a class="ed-b ed-b-blue" href="' + h.qLink(c.t, i) + '">עריכת השאלה ←</a>' +
@@ -637,6 +638,9 @@
       if (act === 'down' && i < arr.length - 1) arr.splice(i + 1, 0, arr.splice(i, 1)[0]);
       changed(); rerender();
     };
+    if (h.clean(c.q.slides)) $('q-body').insertAdjacentElement('afterbegin', note(h.deckOnly(c.q)
+      ? 'התלמידים לא עוברים בדף הזה: לחיצה על השאלה ברשימה פותחת להם ישר את המצגת.'
+      : 'בשאלה הזאת יש עוד דברים חוץ מהמצגת, ולכן לחיצה על השאלה ברשימה מביאה את התלמידים קודם לדף הזה.'));
     if (!h.hasContent(c.q)) $('q-body').insertAdjacentElement('afterbegin', note('השאלה עוד ריקה, ולכן התלמידים רואים אותה כ"בקרוב". מוסיפים סרטון, מצגת, PDF או תמונה בטופס למעלה.', 'warn'));
   }
 
