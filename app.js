@@ -206,6 +206,23 @@
       (arrows ? '/embed?start=false&loop=false' : '/pub?start=false&loop=false&delayms=3000');
   }
   function deckLink(q) { return slidesLink(q.slides) || clean(q.slides); }   // a link we don't know is used as it is
+  // On an Android phone, a tap on a link to Google is handed to Google's own app, and the app asks which Google account to use.
+  // Chrome keeps a form in the browser ("isDirectFormSubmit" in its source), so there the same address opens as a form: a new window, and nothing to choose.
+  // rel="opener" is needed: without it Chrome treats the form's new window as an ordinary link.
+  function stayInBrowser(e) {
+    var a = e.target.closest && e.target.closest('a[target="_blank"]');
+    if (!a || !/^(docs|drive)\.google\.com$/.test(a.hostname) || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('form');
+    f.action = a.origin + a.pathname; f.target = '_blank'; f.setAttribute('rel', 'opener'); f.hidden = true;
+    new URLSearchParams(a.search).forEach(function (v, k) {
+      var x = document.createElement('input');
+      x.type = 'hidden'; x.name = k; x.value = v; f.appendChild(x);
+    });
+    document.body.appendChild(f); f.submit(); f.remove();
+  }
+  // the second test is for a browser that was asked to show the "desktop site"
+  if (/Android/i.test(navigator.userAgent) || /^Linux (arm|aarch)/i.test(navigator.platform || '')) document.addEventListener('click', stayInBrowser);
   function pdfEmbed(u) {
     u = clean(u);
     var id = driveId(u);
